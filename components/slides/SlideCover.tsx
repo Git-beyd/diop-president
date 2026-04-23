@@ -75,8 +75,7 @@ export default function SlideCover({
               opacity="0.75"
             >
               <textPath href="#circPath1">
-                KICKBOXING · MUAY THAÏ · AFRIQUE · 2026 · KICKBOXING · MUAY THAÏ
-                · AFRIQUE · 2026 ·
+                KICKBOXING · MUAY THAÏ · AFRIQUE · 2026 ·
               </textPath>
             </text>
           </svg>
