@@ -1,47 +1,48 @@
 import type { Metadata, Viewport } from 'next';
-import { Oswald, Raleway, Bebas_Neue, IBM_Plex_Mono } from 'next/font/google';
+import { IBM_Plex_Serif, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 
 export const viewport: Viewport = {
-  themeColor: '#070707',
+  themeColor: '#0a1f44',
   width: 'device-width',
   initialScale: 1,
 };
 
-const oswald = Oswald({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-oswald',
-  display: 'swap',
-});
-const raleway = Raleway({
+const plexSerif = IBM_Plex_Serif({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600'],
   style: ['normal', 'italic'],
-  variable: '--font-raleway',
+  variable: '--font-plex-serif',
   display: 'swap',
 });
-const bebas = Bebas_Neue({
+
+const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-bebas',
+  weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-plex-sans',
   display: 'swap',
 });
-const mono = IBM_Plex_Mono({
+
+const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  variable: '--font-mono',
+  variable: '--font-plex-mono',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'DIOP — Candidat WAKO Africa',
+  title:
+    'Yakhya Diop — Candidat à la présidence de WAKO Africa · Mandat 2026-2030',
   description:
-    'Yakhya DIOP, Président de la Fédération Sénégalaise de Kickboxing & Muay Thaï. Candidat à la présidence de WAKO Africa — mandat 2026-2030.',
+    'Yakhya Diop, candidat à la présidence de la Confédération Africaine du Kickboxing et du Muay Thaï. Dix engagements chiffrés, une charte éthique, une redevabilité publique trimestrielle.',
   openGraph: {
-    title: 'DIOP — Candidat WAKO Africa',
-    description: 'Pour une Afrique du Kickboxing unie & conquérante.',
-    images: ['/images/photo-01.JPG'],
+    title: 'Yakhya Diop — Candidat à la présidence de WAKO Africa',
+    description:
+      'Dix engagements pour le changement du kickboxing africain. Mandat 2026-2030.',
+    images: ['/images/photo-02.JPG'],
+    locale: 'fr_FR',
+    type: 'website',
   },
 };
 
@@ -53,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${oswald.variable} ${raleway.variable} ${bebas.variable} ${mono.variable}`}
+      className={`${plexSerif.variable} ${plexSans.variable} ${plexMono.variable}`}
     >
       <body>{children}</body>
     </html>
