@@ -1,15 +1,26 @@
-import ScrollProgress from '@/components/ScrollProgress';
-import ScrollReveal from '@/components/ScrollReveal';
-import Nav from '@/components/Nav';
-import Hero from '@/components/Hero';
-import Methode from '@/components/Methode';
-import Candidat from '@/components/Candidat';
-import Contexte from '@/components/Contexte';
-import Engagements from '@/components/Engagements';
-import Interlude from '@/components/Interlude';
-import Charte from '@/components/Charte';
-import Signer from '@/components/Signer';
-import Footer from '@/components/Footer';
+import ScrollProgress from "@/components/ScrollProgress";
+import ScrollReveal from "@/components/ScrollReveal";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+
+import Cover from "@/components/sections/Cover";
+import Introduction from "@/components/sections/Introduction";
+import Candidat from "@/components/sections/Candidat";
+import ContexteMondial from "@/components/sections/ContexteMondial";
+import MomentDemographie from "@/components/sections/MomentDemographie";
+import MomentMobile from "@/components/sections/MomentMobile";
+import Diagnostic from "@/components/sections/Diagnostic";
+import EtudesDeCas from "@/components/sections/EtudesDeCas";
+import Swot from "@/components/sections/Swot";
+import Tendances from "@/components/sections/Tendances";
+import ProgrammePiliers from "@/components/sections/ProgrammePiliers";
+import ProgrammeChantiers from "@/components/sections/ProgrammeChantiers";
+import ProgrammeDoctrine from "@/components/sections/ProgrammeDoctrine";
+import ProgrammeModele from "@/components/sections/ProgrammeModele";
+import FeuilleDeRoute from "@/components/sections/FeuilleDeRoute";
+import Echeance from "@/components/sections/Echeance";
+import Recommandations from "@/components/sections/Recommandations";
+import Closing from "@/components/sections/Closing";
 
 export default function Home() {
   return (
@@ -18,16 +29,26 @@ export default function Home() {
       <ScrollReveal />
       <Nav />
       <main>
-        <Hero />
-        <Methode />
+        <Cover />
+        <Introduction />
         <Candidat />
-        <Contexte />
-        <Engagements />
-        <Interlude />
-        <Charte />
-        <Signer />
+        <ContexteMondial />
+        <MomentDemographie />
+        <MomentMobile />
+        <Diagnostic />
+        <EtudesDeCas />
+        <Swot />
+        <Tendances />
+        <ProgrammePiliers />
+        <ProgrammeChantiers />
+        <ProgrammeDoctrine />
+        <ProgrammeModele />
+        <FeuilleDeRoute />
+        <Echeance />
+        <Recommandations />
+        <Closing />
       </main>
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }

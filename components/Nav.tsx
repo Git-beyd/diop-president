@@ -1,18 +1,11 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-
-const LINKS = [
-  { id: 'methode', label: 'Méthode' },
-  { id: 'candidat', label: 'Candidat' },
-  { id: 'contexte', label: 'Contexte' },
-  { id: 'engagements', label: 'Les 10 Engagements' },
-  { id: 'charte', label: 'Charte' },
-];
+import { NAV } from '@/content/nav';
+import { meta } from '@/content/meta';
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const [lang, setLang] = useState<'FR' | 'EN'>('FR');
-  const [activeId, setActiveId] = useState<string>('top');
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -21,91 +14,101 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Lock body scroll while the menu is open.
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>('section[id]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActiveId(e.target.id);
-        });
-      },
-      { threshold: 0.4 }
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  // Close on Escape.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const scrollTo = useCallback((id: string) => {
+  const go = useCallback((id: string) => {
+    setOpen(false);
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
+  // Flatten the nav (Programme group → its children) for the overlay list.
+  const items = NAV.flatMap((l) => (l.children ? l.children : [{ id: l.id, label: l.label }]));
+
   return (
-    <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
-      <div className="nav-inner">
-        <a
-          href="#top"
-          className="brand"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-        >
-          <span className="brand-mark">YD</span>
-          <span className="brand-text">
-            Yakhya Diop
-            <small>Candidat · WAKO Africa</small>
-          </span>
-        </a>
-
-        <ul className="nav-links">
-          {LINKS.map((l) => (
-            <li key={l.id}>
-              <a
-                href={`#${l.id}`}
-                className={activeId === l.id ? 'active' : ''}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo(l.id);
-                }}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="nav-right">
-          <div className="lang-tog">
-            <button
-              type="button"
-              className={lang === 'FR' ? 'active' : ''}
-              onClick={() => setLang('FR')}
-              aria-label="Français"
-            >
-              FR
-            </button>
-            <button
-              type="button"
-              className={lang === 'EN' ? 'active' : ''}
-              onClick={() => setLang('EN')}
-              aria-label="English"
-            >
-              EN
-            </button>
-          </div>
+    <>
+      <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
+        <div className="nav-inner">
           <a
-            href="#signer"
-            className="btn-primary"
+            href="#cover"
+            className="brand"
             onClick={(e) => {
               e.preventDefault();
-              scrollTo('signer');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
-            Signer l&apos;appel <span className="arrow">→</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="brand-mark" src="/brand/Symbole.svg" alt="" width={30} height={38} />
+            <span className="brand-text">
+              <b>Yakhya Diop</b>
+              <small>Candidat · WAKO Africa</small>
+            </span>
           </a>
+
+          <div className="nav-right">
+            <a className="btn-primary nav-cta" href={meta.mailto}>
+              Soutenir <span className="arrow">→</span>
+            </a>
+            <button
+              type="button"
+              className="menu-btn"
+              aria-label="Ouvrir le menu"
+              aria-expanded={open}
+              onClick={() => setOpen(true)}
+            >
+              <span className="menu-burger" />
+              <span className="menu-btn-label">Menu</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div className={`menu-overlay ${open ? 'open' : ''}`} role="dialog" aria-modal="true" aria-hidden={!open}>
+        <span className="menu-totem" aria-hidden="true" />
+        <div className="menu-overlay-bar">
+          <span className="menu-overlay-brand">Yakhya Diop</span>
+          <button type="button" className="menu-close" aria-label="Fermer le menu" onClick={() => setOpen(false)}>
+            <span className="menu-x" />
+          </button>
+        </div>
+
+        <nav className="menu-list" aria-label="Sections du site">
+          {items.map((it, i) => (
+            <a
+              key={it.id}
+              href={`#${it.id}`}
+              style={{ transitionDelay: open ? `${0.08 + i * 0.04}s` : '0s' }}
+              onClick={(e) => {
+                e.preventDefault();
+                go(it.id);
+              }}
+            >
+              <span className="menu-index">{String(i + 1).padStart(2, '0')}</span>
+              {it.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="menu-overlay-foot">
+          <a className="btn-primary btn-lg" href={meta.mailto}>
+            Soutenir la candidature <span className="arrow">→</span>
+          </a>
+          <span>{meta.site} · {meta.social.handle}</span>
         </div>
       </div>
-    </nav>
+    </>
   );
 }
