@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useLocale } from '@/components/LanguageProvider';
-import { feuilleDeRouteContent } from './FeuilleDeRoute.content';
-import styles from './FeuilleDeRoute.module.css';
+import { useLocale } from "@/components/LanguageProvider";
+import { feuilleDeRouteContent } from "./FeuilleDeRoute.content";
+import styles from "./FeuilleDeRoute.module.css";
 
-type Slot = 'above' | 'below';
+type Slot = "above" | "below";
 
-const SLOTS: Slot[] = ['below', 'above', 'below', 'above'];
+const SLOTS: Slot[] = ["below", "above", "below", "above"];
 
 export default function FeuilleDeRoute() {
   const { locale } = useLocale();
@@ -14,9 +14,9 @@ export default function FeuilleDeRoute() {
 
   return (
     <section id="feuille-de-route" className={`section ${styles.section}`}>
-      <span className={styles.pageNum} aria-hidden="true">
+      {/* <span className={styles.pageNum} aria-hidden="true">
         16
-      </span>
+      </span> */}
 
       <div className={`section-inner ${styles.inner}`}>
         <header className={`reveal ${styles.head}`}>
@@ -27,8 +27,7 @@ export default function FeuilleDeRoute() {
         <div className={`reveal ${styles.board}`}>
           {/* Discipline note — sits above the axis, in the lead gutter */}
           <div className={styles.note}>
-            <span className={styles.noteLead}>{t.noteLead}</span>{' '}
-            {t.noteText}
+            <span className={styles.noteLead}>{t.noteLead}</span> {t.noteText}
           </div>
 
           {/* horizontal dotted axis, centred vertically across the rail */}
@@ -40,7 +39,7 @@ export default function FeuilleDeRoute() {
               const slot = SLOTS[i];
               return (
                 <div
-                  className={`${styles.col} ${slot === 'above' ? styles.colAbove : styles.colBelow}`}
+                  className={`${styles.col} ${slot === "above" ? styles.colAbove : styles.colBelow}`}
                   key={m.key}
                 >
                   <Card milestone={m} />

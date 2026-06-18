@@ -1,24 +1,27 @@
-'use client';
+"use client";
 
-import TotemPattern from '@/components/ui/TotemPattern';
-import { useLocale } from '@/components/LanguageProvider';
-import { introContent } from './Introduction.content';
-import styles from './Introduction.module.css';
+import TotemPattern from "@/components/ui/TotemPattern";
+import { useLocale } from "@/components/LanguageProvider";
+import { introContent } from "./Introduction.content";
+import styles from "./Introduction.module.css";
 
 export default function Introduction() {
   const { locale } = useLocale();
   const t = introContent[locale];
 
   return (
-    <section id="introduction" className={`section section--walnut ${styles.intro}`}>
+    <section
+      id="introduction"
+      className={`section section--walnut ${styles.intro}`}
+    >
       {/* Faint totem texture confined to the right zone */}
       <div className={styles.totemZone} aria-hidden="true">
         <TotemPattern tone="vanilla" opacity={0.1} size={104} />
       </div>
 
-      <span className={styles.pageNum} aria-hidden="true">
+      {/* <span className={styles.pageNum} aria-hidden="true">
         03
-      </span>
+      </span> */}
 
       <div className={styles.grid}>
         {/* LEFT COLUMN — title, body, recommandations */}

@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useLocale } from '@/components/LanguageProvider';
-import { etudesDeCasContent } from './EtudesDeCas.content';
-import styles from './EtudesDeCas.module.css';
+import { useLocale } from "@/components/LanguageProvider";
+import { etudesDeCasContent } from "./EtudesDeCas.content";
+import styles from "./EtudesDeCas.module.css";
 
 export default function EtudesDeCas() {
   const { locale } = useLocale();
@@ -40,7 +40,7 @@ export default function EtudesDeCas() {
         </div>
       </div>
 
-      <span className={styles.pageNum} aria-hidden="true">09</span>
+      {/* <span className={styles.pageNum} aria-hidden="true">09</span> */}
     </section>
   );
 }

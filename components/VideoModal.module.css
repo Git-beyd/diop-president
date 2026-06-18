@@ -1,0 +1,103 @@
+/* Presentation-video lightbox. Mirrors SupportModal's backdrop/close idiom
+   but frames a 16:9 player on a dark stage. */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 5vh, 3.5rem) 1rem;
+  background: rgba(15, 12, 10, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: video-fade 0.25s var(--ease) both;
+}
+@keyframes video-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.panel {
+  position: relative;
+  width: min(960px, 100%);
+  aspect-ratio: 16 / 9;
+  max-height: 86vh;
+  background: #000;
+  border-radius: calc(var(--radius) * 1.4);
+  overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+  animation: video-rise 0.32s var(--ease) both;
+}
+@keyframes video-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* Close button — over the top-right corner of the stage */
+.close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(31, 31, 31, 0.72);
+  transition: all 0.2s var(--ease);
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--brandy);
+  transform: rotate(90deg);
+}
+.closeX {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+.closeX::before,
+.closeX::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+}
+.closeX::before {
+  transform: rotate(45deg);
+}
+.closeX::after {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .panel {
+    animation: none;
+  }
+}

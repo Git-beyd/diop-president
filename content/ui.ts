@@ -30,6 +30,14 @@ type Ui = {
   closeMenu: string;
   siteSections: string;
 
+  // Presentation video
+  video: {
+    watch: string;
+    title: string;
+    close: string;
+    unsupported: string;
+  };
+
   // Nav item labels, keyed by section id
   nav: Record<string, string>;
 
@@ -94,6 +102,13 @@ export const ui: Record<Locale, Ui> = {
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
     siteSections: 'Sections du site',
+
+    video: {
+      watch: 'Voir la présentation',
+      title: 'Présentation de Yakhya Diop',
+      close: 'Fermer la vidéo',
+      unsupported: 'Votre navigateur ne peut pas lire cette vidéo.',
+    },
 
     nav: {
       introduction: 'Introduction',
@@ -174,6 +189,13 @@ export const ui: Record<Locale, Ui> = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     siteSections: 'Site sections',
+
+    video: {
+      watch: 'Watch the presentation',
+      title: 'Yakhya Diop — presentation',
+      close: 'Close video',
+      unsupported: 'Your browser cannot play this video.',
+    },
 
     nav: {
       introduction: 'Introduction',

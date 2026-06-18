@@ -1,13 +1,17 @@
-'use client';
+"use client";
 
 import Image from "next/image";
-import { useLocale } from '@/components/LanguageProvider';
-import { candidatContent } from './Candidat.content';
+import { useLocale } from "@/components/LanguageProvider";
+import { useVideoModal } from "@/components/VideoModal";
+import { ui } from "@/content/ui";
+import { candidatContent } from "./Candidat.content";
 import styles from "./Candidat.module.css";
 
 export default function Candidat() {
   const { locale } = useLocale();
   const t = candidatContent[locale];
+  const { openVideo } = useVideoModal();
+  const watch = ui[locale].video.watch;
 
   return (
     <section id="candidat" className={`section ${styles.candidat}`}>
@@ -20,8 +24,20 @@ export default function Candidat() {
           sizes="(max-width: 960px) 100vw, 42vw"
           priority
         />
-        <span className={styles.pageNum}>04</span>
+        {/* <span className={styles.pageNum}>04</span> */}
       </div>
+
+      {/* Play button over the visible portrait area → opens the presentation
+          video. Section-level sibling so it sits above the content grid. */}
+      <button
+        type="button"
+        className={styles.playBtn}
+        onClick={openVideo}
+        aria-label={watch}
+      >
+        <span className={styles.playIcon} aria-hidden="true" />
+        {/* <span className={styles.playLabel}>{watch}</span> */}
+      </button>
 
       <div className={styles.grid}>
         {/* Top row: title block (left) + references (center) */}

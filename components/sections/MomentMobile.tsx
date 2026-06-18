@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import BarChart from '@/components/ui/BarChart';
-import { mobileMoney, mobileMoneyMax } from '@/content/charts';
-import { useLocale } from '@/components/LanguageProvider';
-import { momentMobileContent } from './MomentMobile.content';
-import styles from './MomentMobile.module.css';
+import BarChart from "@/components/ui/BarChart";
+import { mobileMoney, mobileMoneyMax } from "@/content/charts";
+import { useLocale } from "@/components/LanguageProvider";
+import { momentMobileContent } from "./MomentMobile.content";
+import styles from "./MomentMobile.module.css";
 
 export default function MomentMobile() {
   const { locale } = useLocale();
@@ -12,7 +12,7 @@ export default function MomentMobile() {
 
   return (
     <section id="moment-mobile" className={`section ${styles.section}`}>
-      <span className={styles.pageNum} aria-hidden="true">07</span>
+      {/* <span className={styles.pageNum} aria-hidden="true">07</span> */}
       <div className={`section-inner ${styles.inner}`}>
         {/* ── Top band: title left, GSMA label right ─────────────── */}
         <header className={`${styles.head} reveal`}>
@@ -46,7 +46,9 @@ export default function MomentMobile() {
             </ul>
 
             <div className={`${styles.implication} reveal d3`}>
-              <div className={styles.implicationTitle}>{t.implicationTitle}</div>
+              <div className={styles.implicationTitle}>
+                {t.implicationTitle}
+              </div>
               <p className={styles.implicationBody}>{t.implicationBody}</p>
             </div>
           </div>

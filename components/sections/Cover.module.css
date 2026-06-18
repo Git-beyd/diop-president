@@ -200,8 +200,60 @@
   left: 0;
   bottom: 6.6rem;
   display: flex;
-  gap: 0.7rem;
+  align-items: center;
+  gap: 0.7rem 1rem;
   flex-wrap: wrap;
+}
+
+/* Compact play control — relays to the presentation video (secondary
+   weight so it reads after the two filled CTAs) */
+.playLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.2rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--vanilla);
+  font-family: var(--body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+}
+.playLinkIcon {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(224, 211, 158, 0.55);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.playLinkIcon::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--vanilla);
+  margin-left: 2px;
+}
+.playLink:hover .playLinkIcon {
+  background: var(--brandy);
+  border-color: var(--brandy);
+  transform: scale(1.06);
+}
+.playLink:hover .playLinkIcon::before {
+  border-left-color: #fff;
+}
+.playLink:focus-visible {
+  outline: 2px solid var(--vanilla);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ───────── Bottom-right: WAKO logo on white card ───────── */

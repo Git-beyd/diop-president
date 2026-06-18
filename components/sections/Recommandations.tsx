@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useLocale } from '@/components/LanguageProvider';
-import { recommandationsContent } from './Recommandations.content';
-import styles from './Recommandations.module.css';
+import { useLocale } from "@/components/LanguageProvider";
+import { recommandationsContent } from "./Recommandations.content";
+import styles from "./Recommandations.module.css";
 
 export default function Recommandations() {
   const { locale } = useLocale();
@@ -28,7 +28,7 @@ export default function Recommandations() {
           ))}
         </div>
 
-        <span className={styles.pageNum} aria-hidden="true">18</span>
+        {/* <span className={styles.pageNum} aria-hidden="true">18</span> */}
       </div>
     </section>
   );

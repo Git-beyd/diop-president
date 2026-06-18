@@ -37,6 +37,66 @@
   z-index: 2;
 }
 
+/* Play button — overlays the visible (upper) portrait area and opens the
+   presentation video. Section-level sibling with a z-index above the content
+   grid so it stays clickable. */
+.playBtn {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  right: 19%;
+  transform: translate(50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.3rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--white);
+}
+.playIcon {
+  width: clamp(56px, 5vw, 82px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(143, 53, 29, 0.92);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s var(--ease);
+}
+.playIcon::before {
+  content: "";
+  font-size: clamp(15px, 1.5vw, 21px);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.62em 0 0.62em 1.04em;
+  border-color: transparent transparent transparent #fff;
+  margin-left: 0.22em; /* optical centring of the triangle */
+}
+.playBtn:hover .playIcon {
+  transform: scale(1.06);
+  background: var(--brandy);
+}
+.playLabel {
+  font-family: var(--body);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: clamp(0.66rem, 0.9vw, 0.8rem);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+.playBtn:focus-visible {
+  outline: 3px solid var(--vanilla);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
 /* Content grid — three stacked rows, kept clear of the portrait
    bleed (except the bands, which run under it). */
 .grid {
@@ -214,6 +274,14 @@
   }
   .portrait :global(img) {
     object-position: 50% 15%;
+  }
+  /* portrait now sits at the very top of the column — centre the play
+     button on it (height 56vw, capped at 420px). Clear the desktop
+     bottom anchor so only `top` drives the vertical position here. */
+  .playBtn {
+    top: min(28vw, 210px);
+    bottom: auto;
+    right: 50%;
   }
   .grid {
     display: flex;

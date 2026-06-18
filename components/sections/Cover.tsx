@@ -5,6 +5,8 @@ import { meta } from '@/content/meta';
 import { ui } from '@/content/ui';
 import { useLocale } from '@/components/LanguageProvider';
 import { useSupportModal } from '@/components/SupportModal';
+import { useVideoModal } from '@/components/VideoModal';
+import { track } from '@/lib/analytics';
 import TotemPattern from '@/components/ui/TotemPattern';
 import { coverContent } from './Cover.content';
 import styles from './Cover.module.css';
@@ -14,6 +16,7 @@ export default function Cover() {
   const t = ui[locale];
   const c = coverContent[locale];
   const { openModal } = useSupportModal();
+  const { openVideo } = useVideoModal();
 
   return (
     <section id="cover" className={styles.cover}>
@@ -74,10 +77,15 @@ export default function Cover() {
             className="btn-secondary btn-lg"
             href={meta.programmePdf[locale]}
             download
+            onClick={() => track('programme_download')}
             style={{ color: 'var(--vanilla)' }}
           >
             {t.downloadProgramme}
           </a>
+          <button type="button" className={styles.playLink} onClick={openVideo}>
+            <span className={styles.playLinkIcon} aria-hidden="true" />
+            {t.video.watch}
+          </button>
         </div>
 
         {/* WAKO logo — bottom-right on white card */}

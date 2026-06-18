@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import { Bebas_Neue, Manrope } from 'next/font/google';
 import LanguageProvider from '@/components/LanguageProvider';
 import SupportModalProvider from '@/components/SupportModal';
+import VideoModalProvider from '@/components/VideoModal';
 import CookieConsent from '@/components/CookieConsent';
+import ClarityAnalytics from '@/components/ClarityAnalytics';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -53,10 +55,13 @@ export default function RootLayout({
       <body>
         <LanguageProvider>
           <SupportModalProvider>
-            {children}
-            <CookieConsent />
+            <VideoModalProvider>
+              {children}
+              <CookieConsent />
+            </VideoModalProvider>
           </SupportModalProvider>
         </LanguageProvider>
+        <ClarityAnalytics />
       </body>
     </html>
   );

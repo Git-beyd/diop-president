@@ -24,4 +24,9 @@ export const meta = {
     fr: '/programme-fr.pdf',
     en: '/programme-en.pdf',
   },
+  // Candidate presentation video (drop the MP4 into /public/videos).
+  presentationVideo: {
+    src: '/videos/yakhya-presentation.mp4',
+    poster: '/images/portrait-02.jpg',
+  },
 } as const;

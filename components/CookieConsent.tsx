@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ui } from '@/content/ui';
 import { useLocale } from '@/components/LanguageProvider';
-
-const CONSENT_KEY = 'yd-cookie-consent';
+import { getConsent, setConsent, type ConsentChoice } from '@/lib/consent';
 
 export default function CookieConsent() {
   const { locale } = useLocale();
@@ -12,21 +11,11 @@ export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(CONSENT_KEY);
-      if (stored !== 'accepted' && stored !== 'declined') setVisible(true);
-    } catch {
-      setVisible(true);
-    }
+    if (getConsent() === null) setVisible(true);
   }, []);
 
-  const decide = (choice: 'accepted' | 'declined') => {
-    try {
-      window.localStorage.setItem(CONSENT_KEY, choice);
-      document.cookie = `${CONSENT_KEY}=${choice};path=/;max-age=15552000;samesite=lax`;
-    } catch {
-      /* ignore storage errors */
-    }
+  const decide = (choice: ConsentChoice) => {
+    setConsent(choice);
     setVisible(false);
   };
 

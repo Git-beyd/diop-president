@@ -1,10 +1,15 @@
-'use client';
+"use client";
 
-import LineChart from '@/components/ui/LineChart';
-import { useLocale } from '@/components/LanguageProvider';
-import { participations, participationsX, federations, federationsX } from '@/content/charts';
-import { tendancesContent } from './Tendances.content';
-import styles from './Tendances.module.css';
+import LineChart from "@/components/ui/LineChart";
+import { useLocale } from "@/components/LanguageProvider";
+import {
+  participations,
+  participationsX,
+  federations,
+  federationsX,
+} from "@/content/charts";
+import { tendancesContent } from "./Tendances.content";
+import styles from "./Tendances.module.css";
 
 export default function Tendances() {
   const { locale } = useLocale();
@@ -42,7 +47,7 @@ export default function Tendances() {
           <p className={styles.railBody}>{t.railBody}</p>
         </aside>
 
-        <span className={styles.pageNum} aria-hidden="true">11</span>
+        {/* <span className={styles.pageNum} aria-hidden="true">11</span> */}
       </div>
     </section>
   );

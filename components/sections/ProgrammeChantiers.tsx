@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useLocale } from '@/components/LanguageProvider';
-import { programmeChantiersContent } from './ProgrammeChantiers.content';
-import styles from './ProgrammeChantiers.module.css';
+import { useLocale } from "@/components/LanguageProvider";
+import { programmeChantiersContent } from "./ProgrammeChantiers.content";
+import styles from "./ProgrammeChantiers.module.css";
 
 // Column-major placement so the grid reads 01–04 / 05–08 / 09–10 like the slide.
-const COL = ['c1', 'c1', 'c1', 'c1', 'c2', 'c2', 'c2', 'c2', 'c3', 'c3'];
-const ROW = ['r1', 'r2', 'r3', 'r4', 'r1', 'r2', 'r3', 'r4', 'r1', 'r2'];
+const COL = ["c1", "c1", "c1", "c1", "c2", "c2", "c2", "c2", "c3", "c3"];
+const ROW = ["r1", "r2", "r3", "r4", "r1", "r2", "r3", "r4", "r1", "r2"];
 
 export default function ProgrammeChantiers() {
   const { locale } = useLocale();
@@ -43,7 +43,7 @@ export default function ProgrammeChantiers() {
             </div>
           </div>
 
-          <span className={styles.pageNum} aria-hidden="true">13</span>
+          {/* <span className={styles.pageNum} aria-hidden="true">13</span> */}
         </div>
       </div>
     </section>

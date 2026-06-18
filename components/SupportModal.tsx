@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { ui } from '@/content/ui';
 import { useLocale } from '@/components/LanguageProvider';
+import { track } from '@/lib/analytics';
 import styles from './SupportModal.module.css';
 
 type SupportModalContextValue = {
@@ -31,7 +32,10 @@ export default function SupportModalProvider({
 }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const openModal = useCallback(() => setIsOpen(true), []);
+  const openModal = useCallback(() => {
+    track('support_modal_open');
+    setIsOpen(true);
+  }, []);
   const closeModal = useCallback(() => setIsOpen(false), []);
 
   const value = useMemo(
@@ -126,9 +130,11 @@ function SupportDialog({
       });
       if (!res.ok) throw new Error('request failed');
       setStatus('success');
+      track('support_submit_success');
       form.reset();
     } catch {
       setStatus('error');
+      track('support_submit_error');
     }
   };
 
