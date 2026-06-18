@@ -1,0 +1,152 @@
+/* Diagnostic — slide hi-08
+   Desktop: title top-left, three text blocks fill the LEFT half,
+   Africa flag-map bleeds the full RIGHT half, full height.
+   Mobile (<960px): single column, map after the text. */
+
+.section {
+  background: var(--white);
+  overflow: hidden;
+}
+
+/* kill the default section vertical centering so the slide reads top-aligned */
+.section :global(.section-inner) {
+  max-width: var(--maxw);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  gap: var(--sec-gap);
+}
+
+/* ---- LEFT: title + three text blocks ---- */
+.left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.head {
+  margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sub {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0.8rem 0 0;
+  max-width: 56ch;
+}
+
+/* the lead block sits full-width under the title;
+   the two remaining blocks sit side-by-side beneath it */
+.lead {
+  margin-bottom: clamp(1.4rem, 3.5vh, 2.4rem);
+  max-width: 40ch;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+  margin-top: auto;
+}
+
+.block {
+  min-width: 0;
+}
+
+.blockTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  line-height: 1;
+  color: var(--brandy);
+  margin: 0 0 0.55rem;
+}
+
+.blockText {
+  font-family: var(--body);
+  font-size: clamp(0.86rem, 1.05vw, 0.98rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 42ch;
+}
+
+/* ---- RIGHT: flag-map fills the full right half at section height ---- */
+.right {
+  position: relative;
+  min-width: 0;
+  /* bleed the map to the true right edge of the viewport */
+  margin-right: calc(-1 * clamp(1.25rem, 5vw, 4.5rem));
+  /* guarantee a tall frame even if the left column is short */
+  min-height: clamp(28rem, 80vh, 52rem);
+}
+
+/* the image stretches to fill the whole (stretched) right cell,
+   stays vertically centered, and never distorts (contain) */
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center right;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    margin-top: 1.6rem;
+  }
+  .lead,
+  .sub,
+  .blockText {
+    max-width: 60ch;
+  }
+  .right {
+    order: 2;
+    margin-right: 0;
+    /* back to normal flow on mobile */
+    position: static;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .map {
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    max-width: 560px;
+    margin: 0 auto;
+    object-position: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .pair {
+    margin-top: 1.2rem;
+  }
+}

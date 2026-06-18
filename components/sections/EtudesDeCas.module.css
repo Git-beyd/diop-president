@@ -1,0 +1,195 @@
+/* ÉTUDES DE CAS — slide-faithful landscape composition (hi-09).
+   White page. Big BEBAS title top-left + sub-line. Cinnamon panel
+   bleeds to the TOP-RIGHT corner. Thin rule, then three equal
+   columns (Judo / Taekwondo / Basketball). Page number bottom-right. */
+
+.section {
+  background: var(--white, #ffffff);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.inner {
+  max-width: var(--maxw, 1180px);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  /* let the global .section vertical-centering hold the band + columns
+     together as one centred block — no large dead zone below */
+}
+
+/* ---- HEADER BAND: title left, cinnamon panel bleeds top-right ---- */
+.head {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 23rem);
+  align-items: start;
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.titleWrap {
+  align-self: end;
+  padding-bottom: 0.2rem;
+}
+
+.title {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  font-size: var(--sec-title);
+  color: var(--ink);
+  margin: 0 0 0.8rem;
+}
+
+.sub {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 28rem;
+  margin: 0;
+}
+
+/* cinnamon rule panel — sits top-right, aligned to the title band,
+   and bleeds out to the right page margin (matching the slide) */
+.rule {
+  align-self: stretch;
+  background: var(--cinnamon);
+  color: var(--vanilla);
+  padding: clamp(1.2rem, 2.6vw, 1.8rem) clamp(1.3rem, 2.6vw, 1.9rem)
+    clamp(1.4rem, 3vh, 2rem);
+  /* lift the panel slightly above the title baseline + bleed to the
+     right margin, but stay inside the centred block (no top dead zone) */
+  margin-top: calc(-1 * clamp(0.6rem, 2vh, 1.4rem));
+  margin-right: calc(-1 * clamp(1.25rem, 5vw, 4.5rem));
+  position: relative;
+}
+
+.ruleTitle {
+  font-family: var(--body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.72rem;
+  color: var(--vanilla);
+  margin: 0 0 0.6rem;
+}
+
+.ruleBody {
+  font-family: var(--body);
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  line-height: 1.5;
+  color: var(--vanilla);
+  margin: 0;
+  opacity: 0.96;
+}
+
+/* ---- DIVIDER between header band and the three columns ---- */
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: var(--sec-gap) 0;
+  width: 100%;
+}
+
+/* ---- LOWER 2/3: three equal columns ---- */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: clamp(1.8rem, 4.4vw, 3.8rem);
+  row-gap: 2.4rem;
+  align-items: start;
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+}
+
+.caseTitle {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+
+.caseBody {
+  font-family: var(--body);
+  font-size: clamp(0.9rem, 1.08vw, 1rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.resultLabel {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.08vw, 1rem);
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 1.25rem 0 0.15rem;
+}
+
+.resultBody {
+  font-family: var(--body);
+  font-size: clamp(0.9rem, 1.08vw, 1rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* page number, bottom-right of the slide */
+.pageNum {
+  position: absolute;
+  right: clamp(1.25rem, 5vw, 4.5rem);
+  bottom: clamp(1.4rem, 4vh, 2.4rem);
+  font-family: var(--body);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  z-index: 2;
+}
+
+/* ---- MOBILE: single readable column ---- */
+@media (max-width: 960px) {
+  .head {
+    grid-template-columns: 1fr;
+    row-gap: 1.4rem;
+    margin-top: 0;
+  }
+  .titleWrap {
+    align-self: auto;
+  }
+  .title {
+    font-size: clamp(2.4rem, 13vw, 3.6rem);
+  }
+  .sub {
+    max-width: none;
+  }
+  .rule {
+    margin-top: 0.4rem;
+    margin-right: 0;
+    border-radius: 4px;
+  }
+  .ruleBody {
+    max-width: 36rem;
+  }
+  .divider {
+    margin: clamp(1.4rem, 4vh, 2rem) 0 clamp(1.4rem, 4vh, 2rem);
+  }
+  .cases {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+  .pageNum {
+    display: none;
+  }
+}

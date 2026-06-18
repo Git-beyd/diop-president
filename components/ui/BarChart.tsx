@@ -33,12 +33,13 @@ export default function BarChart({
       {orientation === 'v' ? (
         <div className="barv">
           {data.map((d, i) => (
-            <div className="barv-col" key={i}>
+            <div
+              className="barv-col"
+              key={i}
+              style={{ '--h': `${(d.value / max) * 100}%` } as CSSProperties}
+            >
               <span className="barv-val tabnum">{d.display ?? d.value}</span>
-              <span
-                className={`barv-fill ${fillClass(d, greyBase)}`}
-                style={{ '--h': `${(d.value / max) * 100}%` } as CSSProperties}
-              />
+              <span className={`barv-fill ${fillClass(d, greyBase)}`} />
               <span className="barv-cat">{d.label}</span>
             </div>
           ))}

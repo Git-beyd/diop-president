@@ -1,0 +1,243 @@
+/* ─────────────────────────────────────────────────────────────
+   Contexte mondial — slide-faithful layout (hi-05)
+   White slide. Title top-left + WAKO sub-line. Vertical bar chart
+   lower-left (135 fédérations, Afrique brandy). Dated list on the
+   right (1977 / 2017 / 2018 / 2021, years in brandy).
+   ───────────────────────────────────────────────────────────── */
+
+.section {
+  background: var(--white);
+  justify-content: center;
+}
+
+/* page number, bottom-right like the deck */
+.pageNum {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3.4rem);
+  bottom: clamp(1rem, 3.4vh, 2.2rem);
+  font-family: var(--body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  z-index: 2;
+}
+
+/* two columns: chart block (left, wider) + dated list (right).
+   Stretch both columns to the same full height so the chart anchors
+   the lower-left and the timeline fills the right edge to edge. */
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-items: stretch;
+  min-height: min(82vh, 760px);
+}
+
+/* ── LEFT column: title at top, chart pinned to the bottom ───── */
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sec-gap);
+  min-width: 0;
+}
+
+.head {
+  max-width: none;
+}
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+}
+.sub {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin: 0.8rem 0 0;
+  max-width: 56ch;
+}
+
+/* chart caption sizing + gridlines to echo the slide axis.
+   The wrap is pushed to the bottom of the left column so the chart
+   anchors the lower-left; the figure flexes to absorb spare height. */
+.chartWrap {
+  min-width: 0;
+  margin-top: auto;
+}
+.chartWrap :global(.figure) {
+  display: flex;
+  flex-direction: column;
+}
+.chartWrap :global(.figure-title) {
+  font-family: var(--body);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  color: var(--ink);
+  margin-bottom: 1.3rem;
+}
+
+/* faint horizontal gridlines behind the vertical bars (axis 0–50) */
+.chartWrap :global(.barv) {
+  position: relative;
+  /* definite height — vertical bars use % heights that need a fixed parent */
+  height: clamp(300px, 44vh, 460px);
+  /* stretch columns to full height so the fill % resolves against it */
+  align-items: stretch;
+  border-bottom: 1.5px solid var(--ink);
+  background-image: repeating-linear-gradient(
+    to top,
+    var(--line) 0,
+    var(--line) 1px,
+    transparent 1px,
+    transparent 10%
+  );
+  padding-bottom: 0;
+}
+/* Column is a relative block of definite height; the bar, its value and
+   its label are absolutely positioned so the % bar height resolves
+   reliably (flex % heights were collapsing to 0). --h is inherited from
+   the column (set by BarChart on .barv-col). */
+.chartWrap :global(.barv-col) {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+}
+.chartWrap :global(.barv-fill) {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(82%, 110px);
+  height: var(--h);
+  border-radius: 0;
+}
+.chartWrap :global(.fill-grey) {
+  background: #3d3d3d;
+}
+.chartWrap :global(.barv-val) {
+  position: absolute;
+  left: 50%;
+  bottom: var(--h);
+  transform: translateX(-50%);
+  margin-bottom: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.chartWrap :global(.barv-cat) {
+  position: absolute;
+  left: 50%;
+  bottom: -1.9rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: clamp(0.78rem, 0.95vw, 0.9rem);
+  color: var(--ink-soft);
+}
+.chartWrap :global(.figure figcaption) {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 1.2rem;
+}
+
+/* ── RIGHT column: dated list ────────────────────────────────── */
+.right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* rows distributed over the full column height so the four entries
+   fill the frame and read as tall as the chart on the left */
+.right :global(.timeline) {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: clamp(1.8rem, 4vh, 3rem);
+}
+.right :global(.timeline-item) {
+  grid-template-columns: minmax(3.6em, auto) 1fr;
+  gap: clamp(1.1rem, 2vw, 1.8rem);
+  align-items: start;
+}
+.right :global(.timeline-year) {
+  font-size: clamp(2.6rem, 3.6vw, 3.6rem);
+  line-height: 0.9;
+  color: var(--brandy);
+}
+.right :global(.timeline-text) {
+  position: relative;
+  padding-top: 0.5rem;
+  padding-left: 1.25rem;
+  font-size: clamp(0.96rem, 1.2vw, 1.12rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+/* small brandy square bullet before each entry */
+.right :global(.timeline-text)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  width: 8px;
+  height: 8px;
+  background: var(--brandy);
+}
+
+/* ── Mobile: single readable column ──────────────────────────── */
+@media (max-width: 960px) {
+  .section {
+    justify-content: flex-start;
+  }
+  .inner {
+    grid-template-columns: 1fr;
+    row-gap: clamp(2.2rem, 6vh, 3.4rem);
+    align-items: stretch;
+    min-height: 0;
+  }
+  .title {
+    font-size: clamp(2.4rem, 12vw, 3.6rem);
+  }
+  .left {
+    gap: clamp(1.4rem, 4vh, 2.2rem);
+  }
+  .chartWrap {
+    margin-top: 0;
+  }
+  .chartWrap :global(.barv) {
+    height: clamp(280px, 42vh, 380px);
+  }
+  .right :global(.timeline) {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    gap: clamp(1.6rem, 4vh, 2.4rem);
+  }
+  .pageNum {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .chartWrap :global(.barv) {
+    min-height: 240px;
+    gap: 0.4rem;
+  }
+  .chartWrap :global(.barv-fill) {
+    width: min(86%, 64px);
+  }
+  .chartWrap :global(.barv-cat) {
+    font-size: 0.62rem;
+  }
+  .right :global(.timeline-year) {
+    font-size: clamp(2.2rem, 9vw, 2.8rem);
+  }
+}

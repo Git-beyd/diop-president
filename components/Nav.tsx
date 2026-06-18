@@ -1,9 +1,33 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { NAV } from '@/content/nav';
 import { meta } from '@/content/meta';
+import { ui } from '@/content/ui';
+import { useLocale } from '@/components/LanguageProvider';
+import { useSupportModal } from '@/components/SupportModal';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
+
+// Flattened menu: { id = scroll target, key = ui.nav label key }.
+const MENU: { id: string; key: string }[] = [
+  { id: 'introduction', key: 'introduction' },
+  { id: 'candidat', key: 'candidat' },
+  { id: 'contexte', key: 'contexte' },
+  { id: 'moment-demographie', key: 'moment-demographie' },
+  { id: 'diagnostic', key: 'diagnostic' },
+  { id: 'tendances', key: 'tendances' },
+  { id: 'programme-piliers', key: 'programme-piliers-child' },
+  { id: 'programme-chantiers', key: 'programme-chantiers' },
+  { id: 'programme-doctrine', key: 'programme-doctrine' },
+  { id: 'programme-modele', key: 'programme-modele' },
+  { id: 'feuille-de-route', key: 'feuille-de-route' },
+  { id: 'echeance', key: 'echeance' },
+  { id: 'recommandations', key: 'recommandations' },
+];
 
 export default function Nav() {
+  const { locale } = useLocale();
+  const t = ui[locale];
+  const { openModal } = useSupportModal();
+
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -35,9 +59,6 @@ export default function Nav() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
-  // Flatten the nav (Programme group → its children) for the overlay list.
-  const items = NAV.flatMap((l) => (l.children ? l.children : [{ id: l.id, label: l.label }]));
-
   return (
     <>
       <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
@@ -54,23 +75,24 @@ export default function Nav() {
             <img className="brand-mark" src="/brand/Symbole.svg" alt="" width={30} height={38} />
             <span className="brand-text">
               <b>Yakhya Diop</b>
-              <small>Candidat · WAKO Africa</small>
+              <small>{t.brandRole}</small>
             </span>
           </a>
 
           <div className="nav-right">
-            <a className="btn-primary nav-cta" href={meta.mailto}>
-              Soutenir <span className="arrow">→</span>
-            </a>
+            <LanguageSwitcher tone="light" />
+            <button type="button" className="btn-primary nav-cta" onClick={openModal}>
+              {t.support} <span className="arrow">→</span>
+            </button>
             <button
               type="button"
               className="menu-btn"
-              aria-label="Ouvrir le menu"
+              aria-label={t.openMenu}
               aria-expanded={open}
               onClick={() => setOpen(true)}
             >
               <span className="menu-burger" />
-              <span className="menu-btn-label">Menu</span>
+              <span className="menu-btn-label">{t.menu}</span>
             </button>
           </div>
         </div>
@@ -80,15 +102,18 @@ export default function Nav() {
         <span className="menu-totem" aria-hidden="true" />
         <div className="menu-overlay-bar">
           <span className="menu-overlay-brand">Yakhya Diop</span>
-          <button type="button" className="menu-close" aria-label="Fermer le menu" onClick={() => setOpen(false)}>
-            <span className="menu-x" />
-          </button>
+          <div className="menu-overlay-bar-right">
+            <LanguageSwitcher tone="dark" />
+            <button type="button" className="menu-close" aria-label={t.closeMenu} onClick={() => setOpen(false)}>
+              <span className="menu-x" />
+            </button>
+          </div>
         </div>
 
-        <nav className="menu-list" aria-label="Sections du site">
-          {items.map((it, i) => (
+        <nav className="menu-list" aria-label={t.siteSections}>
+          {MENU.map((it, i) => (
             <a
-              key={it.id}
+              key={it.key}
               href={`#${it.id}`}
               style={{ transitionDelay: open ? `${0.08 + i * 0.04}s` : '0s' }}
               onClick={(e) => {
@@ -97,15 +122,22 @@ export default function Nav() {
               }}
             >
               <span className="menu-index">{String(i + 1).padStart(2, '0')}</span>
-              {it.label}
+              {t.nav[it.key]}
             </a>
           ))}
         </nav>
 
         <div className="menu-overlay-foot">
-          <a className="btn-primary btn-lg" href={meta.mailto}>
-            Soutenir la candidature <span className="arrow">→</span>
-          </a>
+          <button
+            type="button"
+            className="btn-primary btn-lg"
+            onClick={() => {
+              setOpen(false);
+              openModal();
+            }}
+          >
+            {t.supportCandidacy} <span className="arrow">→</span>
+          </button>
           <span>{meta.site} · {meta.social.handle}</span>
         </div>
       </div>

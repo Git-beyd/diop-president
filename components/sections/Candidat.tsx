@@ -1,112 +1,62 @@
-import Image from "next/image";
-import ReferenceGrid from "@/components/ui/ReferenceGrid";
-import StatGrid from "@/components/ui/StatGrid";
+'use client';
 
-const REFS = [
-  "JO Dakar 2026",
-  "JO Paris 2024",
-  "BCEAO",
-  "Ministère des Finances du Sénégal",
-  "Inspection Générale d’État",
-  "Banque Agricole",
-  "Caisse des Dépôts et Consignations",
-  "AXA",
-  "Web Summit",
-  "UNICEF",
-  "M6",
-  "BHS",
-  "BDK",
-  "RTL",
-];
+import Image from "next/image";
+import { useLocale } from '@/components/LanguageProvider';
+import { candidatContent } from './Candidat.content';
+import styles from "./Candidat.module.css";
 
 export default function Candidat() {
+  const { locale } = useLocale();
+  const t = candidatContent[locale];
+
   return (
-    <section id="candidat" className="section candidat">
-      <div className="candidat-portrait">
+    <section id="candidat" className={`section ${styles.candidat}`}>
+      {/* Portrait bleeds the full right edge, top-to-bottom */}
+      <div className={styles.portrait}>
         <Image
           src="/images/portrait-02.jpg"
-          alt="Yakhya Diop en survêtement WAKO"
-          width={1275}
-          height={1700}
-          sizes="(max-width: 960px) 100vw, 40vw"
+          alt={t.portraitAlt}
+          fill
+          sizes="(max-width: 960px) 100vw, 42vw"
+          priority
         />
+        <span className={styles.pageNum}>04</span>
       </div>
 
-      <div className="section-inner candidat-inner">
-        <header className="section-head reveal">
-          <h2 className="section-title">Le candidat</h2>
-          <p className="section-lede">
-            Découvrez le parcours, l’expérience et les convictions qui portent
-            cette candidature.
-          </p>
+      <div className={styles.grid}>
+        {/* Top row: title block (left) + references (center) */}
+        <header className={styles.head}>
+          <h2 className={styles.title}>{t.title}</h2>
+          <p className={styles.lede}>{t.lede}</p>
         </header>
 
-        <h3
-          className="display reveal"
-          style={{
-            fontSize: "1.1rem",
-            letterSpacing: "0.06em",
-            margin: "0 0 0.9rem",
-          }}
-        >
-          Références &amp; expériences
-        </h3>
-        <ReferenceGrid items={REFS} />
-
-        <div className="profile-band reveal">
-          <span className="who">Yakhya Diop</span>
-          <span>
-            — Un profil de bâtisseur : sport, technologie, gouvernance.
-          </span>
+        <div className={styles.refs}>
+          <h3 className={styles.refsLabel}>{t.refsLabel}</h3>
+          <ul className={styles.refsList}>
+            {t.refs.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
         </div>
 
-        <div className="parcours reveal">
-          <h3 className="block-label">Parcours</h3>
-          <div className="bio-grid">
-            <div className="bio-item">
-              <h4>Président de fédération</h4>
-              <p>
-                Fédération Sénégalaise de Kickboxing et Disciplines Associées
-                (membre officiel WAKO).
-              </p>
-            </div>
-            <div className="bio-item">
-              <h4>Ingénieur expert en informatique</h4>
-              <p>
-                SUPINFO International University, Paris. Doctorant en
-                cybersécurité et Open Banking (ESP-UCAD, Dakar).
-              </p>
-            </div>
-            <div className="bio-item">
-              <h4>Coordonnateur général d’événements</h4>
-              <p>
-                Gestion de projets d’envergure internationale et de comités de
-                pilotage.
-              </p>
-            </div>
-            <div className="bio-item">
-              <h4>Harvard Business School</h4>
-              <p>Executive Education — stratégie, leadership et management.</p>
-            </div>
-            <div className="bio-item" style={{ gridColumn: "span 2" }}>
-              <h4>Plus de 16 ans d’expérience</h4>
-              <p>
-                Président et associé de plusieurs entreprises (+80
-                collaborateurs) : cybersécurité, audit, conformité, R&amp;D,
-                transformation digitale, transport, sport et événementiel.
-              </p>
-            </div>
+        {/* Brandy band across the middle */}
+        <div className={styles.band}>
+          <span className={styles.bandName}>{t.bandName}</span>
+          <span className={styles.bandDot} aria-hidden="true" />
+          <span className={styles.bandTag}>{t.bandTag}</span>
+        </div>
+
+        {/* Dark PARCOURS band at the bottom */}
+        <div className={styles.parcours}>
+          <h3 className={styles.parcoursLabel}>{t.parcoursLabel}</h3>
+          <div className={styles.bioGrid}>
+            {t.bio.map((b) => (
+              <div className={styles.bioItem} key={b.title}>
+                <h4 className={styles.bioTitle}>{b.title}</h4>
+                <p className={styles.bioBody}>{b.body}</p>
+              </div>
+            ))}
           </div>
-          {/* <div className="bio-summary">
-            <StatGrid
-              columns={3}
-              stats={[
-                { value: '+16 ans', prefix: '+', num: 16, suffix: ' ans', label: 'd’expérience dirigeante' },
-                { value: '+80', prefix: '+', num: 80, label: 'collaborateurs' },
-                { value: '3', num: 3, label: 'domaines : sport · technologie · gouvernance' },
-              ]}
-            />
-          </div> */}
         </div>
       </div>
     </section>

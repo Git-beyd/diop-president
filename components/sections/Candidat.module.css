@@ -1,0 +1,262 @@
+/* ── LE CANDIDAT — slide hi-04 ──────────────────────────────────
+   Desktop: title top-left + references top-center, portrait bleeds
+   the full right edge top-to-bottom, brandy band across the middle,
+   dark PARCOURS band at the bottom. Reflows to one column < 960px. */
+
+.candidat {
+  position: relative;
+  background: var(--white);
+  color: var(--ink);
+  padding: 0;
+  overflow: hidden;
+  justify-content: stretch;
+}
+
+/* Portrait bleeds the full right edge, top to bottom.
+   Anchored to the section so it always spans the full rendered
+   height — no white gap below it even if content is short. */
+.portrait {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 38%;
+  height: 100%;
+  z-index: 0;
+}
+.portrait :global(img) {
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+.pageNum {
+  position: absolute;
+  bottom: clamp(0.7rem, 2vh, 1.2rem);
+  right: clamp(0.9rem, 2vw, 1.6rem);
+  font-family: var(--display);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.85);
+  z-index: 2;
+}
+
+/* Content grid — three stacked rows, kept clear of the portrait
+   bleed (except the bands, which run under it). */
+.grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) /* left/center content */
+    38%; /* portrait gutter */
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "head    portrait"
+    "refs    portrait"
+    "band    band"
+    "parcours parcours";
+  align-content: start;
+  padding: clamp(2.4rem, 5vh, 3.4rem) 0 0;
+}
+
+/* ── Title block (top-left) ─────────────────────────────────── */
+.head {
+  grid-area: head;
+  padding: 0 clamp(1.5rem, 3vw, 2.6rem) 0 clamp(1.5rem, 5vw, 4.5rem);
+}
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+.lede {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 32ch;
+  margin: 0.8rem 0 0;
+}
+
+/* ── References grid (top-center) ───────────────────────────── */
+.refs {
+  grid-area: refs;
+  align-self: start;
+  padding: 0 clamp(1.5rem, 3vw, 2.6rem);
+  margin-top: 0.2rem;
+}
+.refsLabel {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin: 0 0 1.1rem;
+}
+.refsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem clamp(1.4rem, 2.6vw, 2.4rem);
+}
+.refsList li {
+  position: relative;
+  font-family: var(--body);
+  font-size: clamp(0.9rem, 1.05vw, 1.02rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+  padding-left: 1.2rem;
+}
+.refsList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 7px;
+  height: 7px;
+  background: var(--brandy);
+}
+
+/* ── Brandy band across the middle (runs under the portrait) ── */
+.band {
+  grid-area: band;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--brandy);
+  color: var(--white);
+  padding: clamp(1rem, 2.4vh, 1.6rem) clamp(1.5rem, 5vw, 4.5rem);
+  margin-top: clamp(1.2rem, 3vh, 2.2rem);
+}
+.bandName {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.bandDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--vanilla);
+  flex: 0 0 auto;
+}
+.bandTag {
+  font-family: var(--body);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: clamp(0.74rem, 1.05vw, 0.92rem);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── Dark PARCOURS band at the bottom (runs under the portrait) */
+.parcours {
+  grid-area: parcours;
+  background: var(--carbon);
+  color: var(--vanilla);
+  padding: clamp(1.4rem, 3.5vh, 2.4rem) clamp(1.5rem, 5vw, 4.5rem)
+    clamp(1.6rem, 4vh, 2.6rem);
+  /* keep bio text clear of the portrait bleed on the right */
+  padding-right: calc(38% + clamp(1.5rem, 3vw, 2.6rem));
+}
+.parcoursLabel {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin: 0 0 1.1rem;
+}
+.bioGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem clamp(1.4rem, 3vw, 2.6rem);
+}
+.bioTitle {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: clamp(0.84rem, 1vw, 0.96rem);
+  line-height: 1.25;
+  color: var(--white);
+  margin: 0 0 0.35rem;
+}
+.bioBody {
+  font-family: var(--body);
+  font-size: clamp(0.76rem, 0.88vw, 0.86rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+/* ── Mobile: one readable column, portrait on top ───────────── */
+@media (max-width: 960px) {
+  .candidat {
+    min-height: auto;
+  }
+  .portrait {
+    position: relative;
+    width: 100%;
+    height: 56vw;
+    max-height: 420px;
+  }
+  .portrait :global(img) {
+    object-position: 50% 15%;
+  }
+  .grid {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: clamp(1.8rem, 6vw, 2.6rem) 0 0;
+  }
+  .head {
+    padding-left: clamp(1.25rem, 6vw, 2rem);
+    padding-right: clamp(1.25rem, 6vw, 2rem);
+  }
+  .lede {
+    max-width: 46ch;
+  }
+  .refs {
+    padding-left: clamp(1.25rem, 6vw, 2rem);
+    padding-right: clamp(1.25rem, 6vw, 2rem);
+    margin-top: 1.6rem;
+  }
+  .band {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.6rem;
+    padding-left: clamp(1.25rem, 6vw, 2rem);
+    padding-right: clamp(1.25rem, 6vw, 2rem);
+  }
+  .bandName {
+    white-space: normal;
+  }
+  .parcours {
+    padding-right: clamp(1.25rem, 6vw, 2rem);
+    padding-left: clamp(1.25rem, 6vw, 2rem);
+  }
+  .bioGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .refsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bioGrid {
+    grid-template-columns: 1fr;
+  }
+}

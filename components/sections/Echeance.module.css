@@ -1,0 +1,209 @@
+/* ── Échéance électorale ─────────────────────────────────────────
+   Desktop reproduces slide 17: dominant Bebas title top-left + thin
+   sub-line; three brandy date rows down the LEFT; photo collage on the
+   RIGHT bleeding toward the top edge; carbon "appui" box anchored
+   bottom, sitting under the collage / lower-right. White background. */
+
+.section {
+  background: var(--white);
+  overflow: hidden;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'head    collage'
+    'dates   collage';
+  column-gap: var(--sec-gap);
+  row-gap: clamp(1.2rem, 2.8vh, 2rem);
+  align-items: start;
+}
+
+/* ── Header (top-left) ─────────────────────────────────────────── */
+.head {
+  grid-area: head;
+  align-self: end;
+  margin-bottom: clamp(0.6rem, 1.6vh, 1.2rem);
+}
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+}
+.lede {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin: 0.8rem 0 0;
+}
+
+/* ── Date rows (left column) ───────────────────────────────────── */
+.dates {
+  grid-area: dates;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.42fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(0.8rem, 2vw, 1.6rem);
+  padding: clamp(0.9rem, 2.4vh, 1.6rem) 0;
+  border-top: 1px solid var(--line);
+}
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.month {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: none;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--brandy);
+  white-space: nowrap;
+}
+.detail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.32rem, 0.9vh, 0.55rem);
+}
+.item {
+  display: flex;
+  gap: 0.7rem;
+}
+.bullet {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 0.6em;
+  border-radius: 50%;
+  background: var(--brandy);
+}
+.text {
+  margin: 0;
+  font-family: var(--body);
+  font-size: clamp(0.86rem, 1.15vw, 0.98rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ── Collage (right, fills the right half, bleeds toward top) ───── */
+.collage {
+  grid-area: collage;
+  align-self: stretch;
+  /* let the collage rise toward the top edge of the slide */
+  margin-top: clamp(-2.5rem, -5vh, -1rem);
+  position: relative;
+  z-index: 1;
+  min-height: clamp(22rem, 70vh, 44rem);
+}
+.collageImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ── Carbon "appui" box — overlaps lower-left of the collage ───── */
+.appui {
+  position: absolute;
+  left: clamp(-3.5rem, -4vw, -1.5rem);
+  bottom: clamp(1rem, 3vh, 2.2rem);
+  background: var(--carbon);
+  color: var(--white);
+  padding: clamp(1.2rem, 2.6vw, 1.8rem);
+  border-radius: var(--radius);
+  z-index: 2;
+  width: min(24rem, 64%);
+}
+.appuiTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+.appuiText {
+  margin: 0;
+  font-family: var(--body);
+  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ── Mobile reflow (<960px): single readable column ────────────── */
+@media (max-width: 960px) {
+  .inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.4rem;
+  }
+  .head {
+    align-self: stretch;
+    margin-bottom: 0.2rem;
+  }
+  .collage {
+    margin-top: 0;
+    order: 2;
+    min-height: 0;
+  }
+  .collageImg {
+    /* keep a generous, frame-filling image on tablet/phone */
+    height: auto;
+    aspect-ratio: 1500 / 1369;
+  }
+  .dates {
+    order: 3;
+    justify-content: flex-start;
+  }
+  /* appui returns to normal flow, stacking under the collage image */
+  .appui {
+    position: static;
+    width: 100%;
+    left: auto;
+    bottom: auto;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .collageImg {
+    aspect-ratio: auto;
+  }
+  .row {
+    padding: 1.1rem 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .row {
+    grid-template-columns: 1fr;
+    row-gap: 0.5rem;
+  }
+  .month {
+    white-space: normal;
+  }
+}

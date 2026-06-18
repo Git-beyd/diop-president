@@ -1,0 +1,156 @@
+/* ProgrammeModele — slide-faithful layout (hi-15)
+   White slide: full-width Bebas title top-left + thin sub-line,
+   then a 2-col body: horizontal bar chart on the LEFT,
+   four cinnamon-headed funding blocks on the RIGHT. */
+
+.section {
+  background: var(--white);
+}
+
+.inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sec-gap);
+}
+
+/* ── Header band (spans full width, top-left) ── */
+.head {
+  max-width: 64ch;
+}
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+}
+.lede {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin: 0.8rem 0 0;
+  max-width: 56ch;
+}
+
+/* ── Body: chart left, text blocks right ── */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.4rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+/* left chart column */
+.chartCol {
+  min-width: 0;
+}
+.chartTitle {
+  font-family: var(--body);
+  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 1.4rem;
+}
+.source {
+  font-size: clamp(0.72rem, 0.85vw, 0.8rem);
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 1.4rem;
+}
+
+/* Enlarge + repair the shared horizontal bar chart inside this section only.
+   The global .barh-fill is an inline <span>; width/height collapse to 0 unless
+   it is promoted to a block box. Scope the fix so other sections are untouched. */
+.chartCol :global(.barh) {
+  gap: clamp(1rem, 2vh, 1.6rem);
+}
+.chartCol :global(.barh-row) {
+  grid-template-columns: minmax(118px, 0.42fr) 1fr;
+  gap: clamp(0.8rem, 1.4vw, 1.2rem);
+}
+.chartCol :global(.barh-cat) {
+  font-size: clamp(0.82rem, 0.95vw, 0.92rem);
+  line-height: 1.25;
+}
+.chartCol :global(.barh-track) {
+  height: clamp(42px, 6.2vh, 58px);
+  border-radius: 4px;
+}
+.chartCol :global(.barh-fill) {
+  display: block;
+  border-radius: 4px;
+}
+.chartCol :global(.barh-val) {
+  font-size: clamp(0.85rem, 1vw, 0.98rem);
+  left: 0.85rem;
+}
+
+/* right funding column */
+.blocks {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.2rem, 2.6vh, 1.8rem);
+}
+.block {
+  min-width: 0;
+}
+.blockHead {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+  line-height: 1.05;
+  color: var(--cinnamon);
+  margin: 0 0 0.45rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.blockHead::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brandy);
+  transform: translateY(-0.12em);
+}
+.blockBody {
+  font-family: var(--body);
+  font-size: clamp(0.88rem, 1vw, 0.96rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ── Tablet / mobile reflow: single readable column ── */
+@media (max-width: 960px) {
+  .body {
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 6vw, 2.8rem);
+    align-items: start;
+  }
+  .chartCol :global(.barh-track) {
+    height: clamp(40px, 7vw, 52px);
+  }
+}
+
+@media (max-width: 600px) {
+  .head {
+    max-width: none;
+  }
+  .chartCol :global(.barh-row) {
+    grid-template-columns: minmax(96px, 0.5fr) 1fr;
+    gap: 0.7rem;
+  }
+  .chartCol :global(.barh-cat) {
+    font-size: 0.8rem;
+  }
+}

@@ -1,49 +1,59 @@
-import Image from 'next/image';
-import Section from '@/components/layout/Section';
-import AccentPanel from '@/components/ui/AccentPanel';
+'use client';
 
-const DATES = [
-  { m: 'Avril 2026', t: 'Reconnaissance provisoire du CIO (Tokyo). Le kickboxing entre dans la famille olympique.' },
-  { m: 'Mai 2026', t: 'Reconnaissance pleine et entière par la 138e Session du CIO à Tokyo.' },
-  { m: 'Juin 2026', t: 'Discipline officielle des World Games et des World Combat Games. Sept disciplines codifiées, tatami et ring.' },
-];
+import Image from 'next/image';
+import { useLocale } from '@/components/LanguageProvider';
+import { echeanceContent } from './Echeance.content';
+import styles from './Echeance.module.css';
 
 export default function Echeance() {
+  const { locale } = useLocale();
+  const t = echeanceContent[locale];
+
   return (
-    <Section
-      id="echeance"
-      num="17"
-      title="Échéance électorale"
-      lede="Cap sur le 24 juin 2026, Yaoundé."
-    >
-      <div className="grid-2" style={{ alignItems: 'start' }}>
-        <div className="reveal">
-          <div className="timeline" style={{ marginBottom: '1.6rem' }}>
-            {DATES.map((d) => (
-              <div className="timeline-item" key={d.m}>
-                <span className="timeline-year" style={{ fontSize: '1.5rem', minWidth: '5.5rem' }}>{d.m}</span>
-                <span className="timeline-text">{d.t}</span>
-              </div>
-            ))}
-          </div>
-          <AccentPanel tone="carbon" title="L’appui de l’État sénégalais">
-            <p>
-              Présidence, Primature, ministères des Sports et des Affaires étrangères et le CNOSS
-              saisis officiellement.
-            </p>
-          </AccentPanel>
+    <section id="echeance" className={`section ${styles.section}`}>
+      <div className={styles.inner}>
+        {/* Header — top-left, dominant Bebas title + thin sub-line */}
+        <header className={`reveal ${styles.head}`}>
+          <h2 className={styles.title}>{t.title}</h2>
+          <p className={styles.lede}>{t.lede}</p>
+        </header>
+
+        {/* LEFT: three date rows */}
+        <div className={`reveal d1 ${styles.dates}`}>
+          {t.dates.map((d) => (
+            <div className={styles.row} key={d.m}>
+              <span className={styles.month}>{d.m}</span>
+              <ul className={styles.detail}>
+                {d.items.map((it) => (
+                  <li className={styles.item} key={it}>
+                    <span className={styles.bullet} aria-hidden="true" />
+                    <p className={styles.text}>{it}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="portrait reveal d2" style={{ background: 'transparent' }}>
+
+        {/* RIGHT: photo collage fills the right half, bleeds toward top-right.
+            Carbon "appui" box overlaps its lower-left corner. */}
+        <div className={`reveal d2 ${styles.collage}`}>
           <Image
             src="/images/echeance-collage.jpg"
-            alt="Moments de la campagne : podiums, équipe du Sénégal, soutiens officiels"
+            alt={t.imageAlt}
             width={1500}
             height={1369}
-            sizes="(max-width: 960px) 90vw, 45vw"
-            style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius)' }}
+            sizes="(max-width: 960px) 92vw, 50vw"
+            className={styles.collageImg}
           />
+
+          {/* Carbon box — overlaps the lower-left of the collage */}
+          <div className={`reveal d3 ${styles.appui}`}>
+            <div className={styles.appuiTitle}>{t.appuiTitle}</div>
+            <p className={styles.appuiText}>{t.appuiText}</p>
+          </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

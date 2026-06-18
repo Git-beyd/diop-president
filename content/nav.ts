@@ -28,7 +28,6 @@ export const NAV: NavItem[] = [
 export const SCROLL_SPY_PARENT: Record<string, string> = {
   'moment-mobile': 'moment-demographie',
   'etudes-cas': 'diagnostic',
-  swot: 'diagnostic',
   'programme-chantiers': 'programme-piliers',
   'programme-doctrine': 'programme-piliers',
   'programme-modele': 'programme-piliers',

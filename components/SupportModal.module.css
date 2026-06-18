@@ -1,0 +1,229 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 5vh, 3.5rem) 1rem;
+  overflow-y: auto;
+  background: rgba(31, 31, 31, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: modal-fade 0.25s var(--ease) both;
+}
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.panel {
+  position: relative;
+  width: min(680px, 100%);
+  margin: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 1.6);
+  padding: clamp(1.6rem, 4vw, 2.8rem);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  animation: modal-rise 0.32s var(--ease) both;
+}
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  transition: all 0.2s var(--ease);
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--brandy);
+  border-color: var(--brandy);
+  transform: rotate(90deg);
+}
+.closeX {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+.closeX::before,
+.closeX::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--carbon);
+  transition: background 0.2s var(--ease);
+}
+.close:hover .closeX::before,
+.close:hover .closeX::after {
+  background: var(--white);
+}
+.closeX::before {
+  transform: rotate(45deg);
+}
+.closeX::after {
+  transform: rotate(-45deg);
+}
+
+/* Header */
+.head {
+  margin: 0 2.4rem 1.6rem 0;
+}
+.title {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  color: var(--brandy);
+}
+.lede {
+  margin-top: 0.6rem;
+  font-size: clamp(0.95rem, 2vw, 1.08rem);
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.field label {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.field input,
+.field textarea {
+  font-family: var(--body);
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--vanilla-bg);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.9rem;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  width: 100%;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--brandy);
+  box-shadow: 0 0 0 3px rgba(143, 53, 29, 0.12);
+}
+.field input.invalid,
+.field textarea.invalid {
+  border-color: var(--brandy);
+  background: rgba(143, 53, 29, 0.04);
+}
+.err {
+  font-size: 0.78rem;
+  color: var(--brandy);
+  font-weight: 600;
+}
+.formError {
+  font-size: 0.9rem;
+  color: var(--brandy);
+  font-weight: 600;
+  text-align: center;
+}
+.submit {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+}
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Success */
+.success {
+  text-align: center;
+  padding: 0.6rem 0;
+}
+.successMark {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--vanilla);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.successTitle {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--brandy);
+  line-height: 1;
+}
+.successBody {
+  margin: 0.8rem auto 1.6rem;
+  max-width: 460px;
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.successBtn {
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .panel {
+    animation: none;
+  }
+}

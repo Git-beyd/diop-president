@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Bebas_Neue, Manrope } from 'next/font/google';
+import LanguageProvider from '@/components/LanguageProvider';
+import SupportModalProvider from '@/components/SupportModal';
+import CookieConsent from '@/components/CookieConsent';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -47,7 +50,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr" className={`${bebas.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        <LanguageProvider>
+          <SupportModalProvider>
+            {children}
+            <CookieConsent />
+          </SupportModalProvider>
+        </LanguageProvider>
+      </body>
     </html>
   );
 }

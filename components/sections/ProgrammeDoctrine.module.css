@@ -1,0 +1,157 @@
+/* ProgrammeDoctrine — slide hi-14 faithful layout
+   Desktop: title+sub top-left, cinnamon panel top-right,
+   three bordered cards across the lower area. Section centers
+   vertically (global .section), so content fills the frame evenly.
+   Reflows to 1 col < 960px. */
+
+.wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sec-gap);
+}
+
+/* ── Top band: title block (left) + cinnamon panel (right) ─────── */
+.top {
+  display: grid;
+  /* give the title column enough room to keep the title on one line;
+     the panel sits in a fixed, comfortable column on the right */
+  grid-template-columns: 1fr minmax(20rem, 26rem);
+  align-items: start;
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.head {
+  align-self: start;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.lede {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin: 0.8rem 0 0;
+  max-width: 56ch;
+}
+
+/* Cinnamon panel pinned top-right; aligns to top of the title block */
+.panel {
+  background: var(--cinnamon);
+  color: var(--white);
+  padding: clamp(1.1rem, 2vw, 1.6rem) clamp(1.2rem, 2.2vw, 1.8rem);
+  border-radius: var(--radius);
+  align-self: start;
+}
+
+.panelTitle {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: clamp(0.88rem, 1.15vw, 1rem);
+  letter-spacing: 0.01em;
+  margin: 0 0 0.45rem;
+}
+
+.panelBody {
+  font-family: var(--body);
+  font-size: clamp(0.85rem, 1.05vw, 0.98rem);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ── Three bordered cards across the lower area ────────────────── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.2rem, 2.6vw, 2.2rem);
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 2.4vw, 2.2rem);
+  background: var(--white);
+}
+
+.cardTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.cardSub {
+  font-family: var(--body);
+  font-weight: 700;
+  color: var(--cinnamon);
+  font-size: clamp(0.85rem, 1.05vw, 0.95rem);
+  margin: 0.55rem 0 1.2rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.7rem, 1.4vh, 1rem);
+}
+
+.list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-family: var(--body);
+  font-size: clamp(0.82rem, 1vw, 0.94rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.list li::before {
+  content: "\25A0"; /* ■ */
+  position: absolute;
+  left: 0;
+  top: 0.28em;
+  font-size: 0.55em;
+  color: var(--carbon);
+}
+
+/* ── Tablet: stack the top band, keep title on one line ────────── */
+@media (max-width: 960px) {
+  .top {
+    grid-template-columns: 1fr;
+    row-gap: clamp(1.5rem, 4vh, 2.2rem);
+  }
+  .lede {
+    max-width: none;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: clamp(1.1rem, 4vw, 1.6rem);
+  }
+}
+
+/* ── Phone: let the title shrink to fit rather than overflow ───── */
+@media (max-width: 600px) {
+  .title {
+    white-space: normal;
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+}

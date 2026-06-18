@@ -1,0 +1,213 @@
+/* ProgrammePiliers — slide hi-12
+   White slide. Title block top-left + olive quote panel bleeding to the
+   top-right corner. Three pillars (brandy bar marks) across the bottom half. */
+
+.section {
+  background: var(--white);
+  /* kill the centering of the generic .section so the layout reads top→bottom
+     like a landscape slide; remove top padding because the quote panel bleeds. */
+  justify-content: flex-start;
+  padding: 0;
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  /* horizontal gutter only; vertical handled per-row */
+  padding: 0 clamp(1.25rem, 5vw, 4.5rem) clamp(2.5rem, 7vh, 4.5rem);
+}
+
+/* ── Top band: title (left) + quote panel pinned top-right ──────────── */
+.top {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  /* push the title baseline down to sit roughly level with the panel body,
+     matching the slide's top margin. */
+  padding-top: clamp(2.6rem, 7vh, 4.4rem);
+}
+
+.head {
+  align-self: start;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  /* aligned to the shared section-title scale; nowrap keeps the long
+     "PROGRAMME 2026-2030" string on a single clean line on desktop. */
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.lede {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0.8rem 0 0;
+  max-width: 32ch;
+}
+
+/* Olive quote panel — bleeds to the very top-right corner of the page. */
+.quote {
+  position: relative;
+  margin: 0;
+  /* pull up to the page top edge and out to the right gutter so it sits
+     flush in the top-right corner, like the slide. */
+  margin-top: calc(-1 * clamp(2.6rem, 7vh, 4.4rem));
+  margin-right: calc(-1 * clamp(1.25rem, 5vw, 4.5rem));
+  width: clamp(15.5rem, 25vw, 20.5rem);
+  background: var(--olive);
+  color: var(--white);
+  padding: clamp(1.4rem, 2.2vw, 2rem) clamp(1.5rem, 2.4vw, 2.2rem)
+    clamp(1.6rem, 2.6vw, 2.3rem);
+  /* sharp top-right corner (bleeds), subtle rounding elsewhere is not in the
+     slide — keep all corners square for a panel that reads as a bleed block. */
+  border-radius: 0;
+}
+
+.qmark {
+  font-family: var(--display);
+  font-size: 2.8rem;
+  line-height: 0.6;
+  color: var(--white);
+  display: block;
+  margin-bottom: 0.7rem;
+}
+
+.quote blockquote {
+  margin: 0;
+  font-family: var(--body);
+  font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* ── Bottom half: three pillars across ─────────────────────────────── */
+.pillars {
+  /* centre the pillar block in the lower half so it fills the frame
+     evenly instead of clustering at the very bottom of the page. */
+  margin-top: auto;
+  margin-bottom: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: clamp(1.6rem, 4vw, 3.6rem);
+  align-items: start;
+  /* lower-half placement: balanced breathing room above and below */
+  padding-top: clamp(2.6rem, 7vh, 4.5rem);
+  padding-bottom: clamp(0.5rem, 2vh, 1.5rem);
+}
+
+.pillar {
+  max-width: 24rem;
+}
+
+/* Brandy roman-numeral bar marks (I = 1 bar, II = 2 bars, III = 3 bars). */
+.mark {
+  display: flex;
+  gap: 0.34rem;
+  margin-bottom: clamp(2.2rem, 4.5vh, 3.2rem);
+}
+
+.mark span {
+  display: block;
+  width: clamp(8px, 0.7vw, 10px);
+  height: clamp(44px, 5.5vh, 58px);
+  background: var(--brandy);
+}
+
+.pillarTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.2rem, 1.85vw, 1.62rem);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0 0 0.85rem;
+}
+
+.pillarText {
+  font-family: var(--body);
+  font-size: clamp(0.95rem, 1.2vw, 1.06rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ── Mobile: single readable column under 960px ────────────────────── */
+@media (max-width: 960px) {
+  .inner {
+    min-height: 0;
+    padding: clamp(3.5rem, 9vh, 5rem) clamp(1.25rem, 5vw, 2rem)
+      clamp(3rem, 7vh, 4rem);
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+    row-gap: clamp(1.6rem, 4vh, 2.2rem);
+    padding-top: 0;
+  }
+
+  /* allow the long title to wrap on narrow viewports — nowrap would
+     otherwise force horizontal overflow below ~520px. */
+  .title {
+    white-space: normal;
+  }
+
+  /* on mobile the panel becomes a normal block (no bleed). */
+  .quote {
+    margin-top: 0;
+    margin-right: 0;
+    width: 100%;
+    max-width: 32rem;
+    order: 2;
+  }
+
+  .head {
+    order: 1;
+  }
+
+  .lede {
+    max-width: 40ch;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+    row-gap: clamp(2rem, 5vh, 2.8rem);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: clamp(2.6rem, 6vh, 3.5rem);
+  }
+
+  .pillar {
+    max-width: 36rem;
+  }
+
+  .mark {
+    margin-bottom: clamp(1rem, 3vh, 1.4rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .mark span {
+    height: 34px;
+    width: 7px;
+  }
+}

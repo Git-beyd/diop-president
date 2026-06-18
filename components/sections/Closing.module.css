@@ -1,0 +1,342 @@
+/* ════════════════════════════════════════════════════════════
+   CLOSING (§ "soutenir") — light call-to-support poster, slide hi-19
+   Desktop: 16:9 stage with absolutely-positioned blocks.
+     · Huge stacked YAKHYA / DIOP (brandy) top-left + support line.
+     · Portrait (navy suit) centred, bleeds to bottom edge.
+     · Right column: lead + body + election date.
+     · Totem wordmark top-right · +25 stat lower-right · WAKO card.
+     · Footer row: site URL + socials.
+   <960px: single readable column.
+   ════════════════════════════════════════════════════════════ */
+
+.closing {
+  position: relative;
+  overflow: hidden;
+  background: var(--vanilla-bg);
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4.5vw, 4rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  justify-content: center;
+}
+
+/* full-bleed 16:9 stage holding the absolutely-positioned blocks */
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* ───────── Left: huge stacked name (brandy), top-left ───────── */
+.name {
+  position: absolute;
+  z-index: 4;
+  top: -0.6%;
+  left: 0;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--brandy);
+  font-size: clamp(3.4rem, 13vw, 11.5rem);
+  line-height: 0.82;
+  letter-spacing: 0.005em;
+}
+.name span {
+  display: block;
+}
+
+/* ───────── Left lower: support line (brandy, uppercase) ───────── */
+.support {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  bottom: 24%;
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  font-size: clamp(0.85rem, 1.55vw, 1.35rem);
+  color: var(--brandy);
+}
+
+/* ───────── Centre: portrait, bleeds to bottom edge ───────── */
+.portrait {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.portrait img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* ───────── Top-right: totem wordmark ───────── */
+.wordmark {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.totem {
+  width: clamp(34px, 3.6vw, 50px);
+  height: clamp(34px, 3.6vw, 50px);
+  background: var(--carbon);
+  -webkit-mask: url('/brand/Symbole.svg') no-repeat center / contain;
+  mask: url('/brand/Symbole.svg') no-repeat center / contain;
+}
+.wordmark small {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: var(--carbon);
+  opacity: 0.92;
+}
+
+/* ───────── Right: lead + body + election date ───────── */
+.copy {
+  position: absolute;
+  z-index: 4;
+  top: 2%;
+  right: 0;
+  width: clamp(15rem, 26vw, 22rem);
+}
+.lead {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+  color: var(--carbon);
+}
+.body {
+  margin: 0.8rem 0 0;
+  font-family: var(--body);
+  font-size: clamp(0.78rem, 0.98vw, 0.95rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.date {
+  margin: 0.9rem 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+  color: var(--brandy);
+}
+
+/* ───────── Right lower: +25 stat ───────── */
+.stat {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 25%;
+  text-align: left;
+}
+.stat b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+  line-height: 0.82;
+  color: var(--carbon);
+  font-variant-numeric: tabular-nums;
+}
+.stat span {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--body);
+  font-size: clamp(0.72rem, 0.9vw, 0.86rem);
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+/* ───────── Bottom-right: WAKO logo card ───────── */
+.wako {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  background: var(--white);
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  display: inline-flex;
+  box-shadow: 0 6px 18px rgba(31, 31, 31, 0.08);
+}
+.wako img {
+  width: clamp(116px, 12vw, 168px);
+  height: auto;
+}
+
+/* ───────── Footer row: site URL + socials (bottom-left) ───────── */
+.foot {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  font-family: var(--body);
+}
+.site {
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  font-weight: 600;
+  color: var(--carbon);
+  text-decoration: none;
+}
+.site:hover {
+  color: var(--brandy);
+}
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--carbon);
+}
+.socials a {
+  display: inline-flex;
+  color: inherit;
+  transition: color 0.18s ease;
+}
+.socials a:hover {
+  color: var(--brandy);
+}
+.handle {
+  margin-left: 0.3rem;
+  font-size: clamp(0.78rem, 1vw, 0.92rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* CTA — hidden on the desktop slide (off-stage), shown on mobile */
+.cta {
+  position: absolute;
+  z-index: 6;
+  left: -9999px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ════════════════════════════════════════════════════════════
+   MOBILE / TABLET — single readable column under 960px
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .closing {
+    padding: 4rem 1.4rem 3rem;
+    justify-content: flex-start;
+  }
+  .stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.4rem;
+  }
+
+  /* unpin every block back into normal flow */
+  .name,
+  .support,
+  .portrait,
+  .wordmark,
+  .copy,
+  .stat,
+  .wako,
+  .foot,
+  .cta {
+    position: static;
+    transform: none;
+    inset: auto;
+    width: auto;
+    max-width: none;
+  }
+
+  .wordmark {
+    order: 1;
+    flex-direction: row;
+    align-self: flex-end;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .name {
+    order: 2;
+    font-size: clamp(3.4rem, 19vw, 6.6rem);
+    line-height: 0.86;
+  }
+  .support {
+    order: 3;
+    max-width: 34ch;
+    font-size: clamp(0.95rem, 4vw, 1.25rem);
+  }
+  .portrait {
+    order: 4;
+    height: auto;
+    margin: 0.2rem 0;
+  }
+  .portrait img {
+    height: auto;
+    width: min(78vw, 360px);
+    margin: 0 auto;
+    border-radius: var(--radius);
+  }
+  .copy {
+    order: 5;
+  }
+  .stat {
+    order: 6;
+  }
+  .cta {
+    order: 7;
+    left: auto;
+    opacity: 1;
+    pointer-events: auto;
+    align-self: flex-start;
+  }
+  .foot {
+    order: 8;
+    flex-wrap: wrap;
+    gap: 1rem 1.4rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+  .wako {
+    order: 9;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .copy,
+  .stat {
+    width: 100%;
+  }
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .foot {
+    gap: 0.8rem 1rem;
+  }
+}

@@ -1,0 +1,225 @@
+/* ════════════════════════════════════════════════════════
+   INTRODUCTION — slide hi-03
+   Whole slide Dark Walnut. Left column: title + body + vanilla
+   RECOMMANDATIONS box. Right ~55%: tiled totem texture, with the
+   pull-line floating over its left edge and the two stats
+   (135 / 2,5 Mds) stacked at the far-right edge.
+   ════════════════════════════════════════════════════════ */
+
+.intro {
+  position: relative;
+  /* dense slide — anchor content to the top rather than vertical-centering */
+  justify-content: flex-start;
+  padding-top: clamp(2.6rem, 6vh, 4.2rem);
+  padding-bottom: clamp(2.6rem, 6vh, 4.2rem);
+}
+
+/* Totem texture lives only in the right ~55% of the slide */
+.totemZone {
+  position: absolute;
+  inset: 0 0 0 45%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pageNum {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3rem);
+  bottom: clamp(1.1rem, 3vh, 2rem);
+  font-family: var(--display);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--vanilla);
+  opacity: 0.85;
+  z-index: 3;
+}
+
+/* ── Master 2-column grid ───────────────────────────────── */
+.grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: stretch;
+}
+
+/* ── LEFT COLUMN ────────────────────────────────────────── */
+.left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--vanilla);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  margin: 0 0 clamp(1rem, 2.4vh, 1.6rem);
+}
+
+.body {
+  max-width: 46ch;
+}
+
+.body p {
+  font-family: var(--body);
+  color: var(--vanilla);
+  font-size: clamp(0.82rem, 0.95vw, 0.95rem);
+  line-height: 1.62;
+  margin: 0;
+}
+
+.body p + p {
+  margin-top: 1.05em;
+}
+
+/* Vanilla RECOMMANDATIONS box, pinned to the bottom of the left column */
+.recoBox {
+  margin-top: auto;
+  background: var(--vanilla);
+  color: var(--walnut);
+  border-radius: 4px;
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(1.1rem, 2.2vw, 1.7rem);
+  /* leave clear air between body text and the box, like the slide */
+  margin-top: clamp(1.8rem, 5vh, 3.4rem);
+  max-width: 40ch;
+}
+
+.recoTitle {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.92rem;
+  color: var(--brandy);
+  margin-bottom: 0.6rem;
+}
+
+.recoBox p {
+  font-family: var(--body);
+  color: var(--walnut);
+  font-size: clamp(0.76rem, 0.9vw, 0.88rem);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── RIGHT COLUMN ───────────────────────────────────────────
+   A deliberate vertical rhythm anchored to the title's baseline:
+   stat-1 sits level with INTRODUCTION at the top, the pull-line
+   holds the centre, stat-2 closes the lower band. Three large
+   beats keep the totem field from reading as empty. */
+.right {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr clamp(9rem, 13vw, 13rem);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  min-width: 0;
+  min-height: clamp(24rem, 58vh, 34rem);
+}
+
+/* Pull-line holds the centre band, over the totem's left edge */
+.pullLine {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  font-family: var(--display);
+  text-transform: none;
+  color: var(--vanilla);
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  max-width: 17ch;
+  margin: 0;
+}
+
+/* Two stats anchored to the far-right edge, top + lower band */
+.stats {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  gap: clamp(2rem, 6vh, 3.6rem);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.statNum {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--vanilla);
+  font-size: clamp(3.2rem, 5vw, 4.6rem);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  font-family: var(--body);
+  color: var(--vanilla);
+  opacity: 0.92;
+  font-size: clamp(0.8rem, 0.95vw, 0.92rem);
+  line-height: 1.4;
+  max-width: 15ch;
+}
+
+/* ── MOBILE / reflow under 960px ────────────────────────── */
+@media (max-width: 960px) {
+  .totemZone {
+    inset: 0;
+    opacity: 0.5;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    row-gap: clamp(2rem, 6vh, 3rem);
+  }
+  .recoBox {
+    margin-top: clamp(1.6rem, 5vh, 2.6rem);
+    max-width: none;
+  }
+  /* right column collapses to a single flowing stack */
+  .right {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 6vh, 2.8rem);
+    min-height: 0;
+  }
+  .pullLine {
+    align-self: stretch;
+    max-width: 24ch;
+    font-size: clamp(1.5rem, 5.5vw, 2rem);
+  }
+  /* stats flow inline below the pull-line on mobile */
+  .stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: clamp(1.6rem, 6vw, 3rem);
+  }
+  .statNum {
+    font-size: clamp(2.8rem, 9vw, 3.8rem);
+  }
+  .statLabel {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    flex-direction: column;
+  }
+}

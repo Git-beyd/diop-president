@@ -1,0 +1,173 @@
+/* MomentDemographie — slide hi-06 faithful layout.
+   White background. Top-left kicker title + sub-line. Olive QuoteBox top-right.
+   Dakar 2026 heading + paragraph left-center. Three big stats forming a strong
+   bottom band across the full width. */
+
+.section {
+  background: var(--white);
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--sec-gap);
+  row-gap: clamp(2.4rem, 6vh, 4.4rem);
+  align-items: start;
+}
+
+/* ── Top-left column: title + sub + Dakar block ─────────────── */
+.lead {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sub {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin: 0.8rem 0 0;
+}
+
+.dakar {
+  margin-top: clamp(2.4rem, 6vh, 4rem);
+  max-width: 58ch;
+}
+
+.dakarHead {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0 0 0.75rem;
+}
+
+.dakarText {
+  font-family: var(--body);
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ── Top-right: olive QuoteBox ──────────────────────────────── */
+.quote {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+}
+
+/* ── Bottom: three big stats forming a strong full-width band ── */
+.stats {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: end;
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: end;
+}
+
+.stat {
+  border-top: none;
+  padding-top: 0;
+}
+
+.statNum {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.86;
+  font-size: clamp(3.4rem, 7.4vw, 6rem);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.statNum.brandy {
+  color: var(--brandy);
+}
+
+.statLabel {
+  font-family: var(--body);
+  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--ink-soft);
+  margin-top: 0.7rem;
+  max-width: 28ch;
+}
+
+.source {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── Tablet reflow: single column under 960px ───────────────── */
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    row-gap: clamp(1.8rem, 4.5vh, 2.8rem);
+  }
+  .lead,
+  .quote,
+  .stats,
+  .source {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+  }
+  .statRow {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+  .statNum {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+  }
+}
+
+/* ── Phone reflow: stack stats under 600px ──────────────────── */
+@media (max-width: 600px) {
+  .statRow {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .stat {
+    border-top: 2px solid var(--ink);
+    padding-top: 0.85rem;
+  }
+  .statNum {
+    font-size: clamp(2.8rem, 14vw, 3.6rem);
+  }
+}

@@ -1119,76 +1119,6 @@ button {
   color: var(--ink-soft);
 }
 
-/* ── SWOT ────────────────────────────────────────────────────── */
-.swot {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.swot-cell {
-  background: var(--white);
-  padding: clamp(1.3rem, 2.4vw, 2rem);
-}
-.swot-cell h3 {
-  font-family: var(--display);
-  font-weight: 400;
-  text-transform: uppercase;
-  font-size: 1.5rem;
-  letter-spacing: 0.03em;
-  color: var(--brandy);
-  margin-bottom: 0.9rem;
-}
-.swot-cell ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-.swot-cell li {
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: var(--ink-soft);
-  padding-left: 1.1rem;
-  position: relative;
-}
-.swot-cell li::before {
-  content: "■";
-  position: absolute;
-  left: 0;
-  top: 0.25rem;
-  font-size: 0.55rem;
-  color: var(--carbon);
-}
-.swot-hub {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: var(--white);
-  border: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  place-items: center;
-  font-family: var(--display);
-  font-size: 1.1rem;
-  color: var(--ink);
-  z-index: 2;
-}
-.swot-hub span {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-}
-
 /* ── Totem pattern background layer (tintable via CSS mask) ──── */
 .totem-bg {
   position: absolute;
@@ -1593,14 +1523,21 @@ button {
   margin-bottom: 0.9rem;
 }
 .footer-col a,
-.footer-col p {
+.footer-col p,
+.footer-col button {
   display: block;
   color: rgba(255, 255, 255, 0.78);
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
   transition: color 0.2s;
 }
-.footer-col a:hover {
+.footer-col button {
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+.footer-col a:hover,
+.footer-col button:hover {
   color: var(--vanilla);
 }
 .footer-bottom {
@@ -1824,12 +1761,6 @@ button {
   }
 }
 @media (max-width: 600px) {
-  .swot {
-    grid-template-columns: 1fr;
-  }
-  .swot-hub {
-    display: none;
-  }
   .stat-grid {
     grid-template-columns: 1fr 1fr !important;
   }
@@ -1883,4 +1814,156 @@ button {
   .line-path.projection {
     opacity: 1;
   }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UI/UX FINITION PASS — shared scale + robustness
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --nav-h: 84px;
+  --sec-pad-x: clamp(1.25rem, 5vw, 4.5rem);
+  --sec-pad-y: clamp(4rem, 9vh, 6.5rem);
+  --sec-title: clamp(2.8rem, 7vw, 5.6rem);
+  --sec-sub: clamp(1.02rem, 1.6vw, 1.28rem);
+  --sec-gap: clamp(1.4rem, 3vw, 2.6rem);
+}
+
+/* G1 — no-JS / pre-script fallback: never leave content invisible */
+@media (scripting: none) {
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* G4 — chart contrast: clearer track + readable value labels */
+.barh-track { background: #ece3cd; }
+.barv { border-bottom-color: #cbb98f; }
+.barh-val { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+
+/* ═══════════════════════════════════════════════════════════════
+   LANGUAGE SWITCHER (FR / EN)
+   ═══════════════════════════════════════════════════════════════ */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  user-select: none;
+}
+.lang-switch-btn {
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+  color: var(--muted);
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  cursor: pointer;
+}
+.lang-switch-btn:hover {
+  color: var(--brandy);
+}
+.lang-switch-btn.active {
+  color: var(--carbon);
+}
+.lang-switch-sep {
+  color: var(--line);
+}
+.lang-switch--dark .lang-switch-btn {
+  color: rgba(255, 255, 255, 0.55);
+}
+.lang-switch--dark .lang-switch-btn:hover {
+  color: var(--cinnamon);
+}
+.lang-switch--dark .lang-switch-btn.active {
+  color: var(--vanilla);
+}
+.lang-switch--dark .lang-switch-sep {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.menu-overlay-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .nav-cta {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COOKIE CONSENT BANNER
+   ═══════════════════════════════════════════════════════════════ */
+.cookie-banner {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(0.8rem, 2.5vw, 1.5rem);
+  transform: translateX(-50%);
+  z-index: 3000;
+  width: min(960px, calc(100% - 2rem));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem 1.6rem;
+  flex-wrap: wrap;
+  background: var(--carbon);
+  color: var(--vanilla);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 1rem 1.3rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  animation: cookie-rise 0.4s var(--ease) both;
+}
+@keyframes cookie-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 18px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.cookie-text {
+  flex: 1 1 280px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+.cookie-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+.cookie-btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.cookie-btn--solid {
+  background: var(--brandy);
+  color: var(--white);
+}
+.cookie-btn--solid:hover {
+  background: var(--cinnamon);
+  transform: translateY(-1px);
+}
+.cookie-btn--ghost {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+.cookie-btn--ghost:hover {
+  color: var(--vanilla);
+  border-color: var(--vanilla);
 }

@@ -1,59 +1,96 @@
+'use client';
+
 import Image from 'next/image';
 import { meta } from '@/content/meta';
+import { ui } from '@/content/ui';
+import { useLocale } from '@/components/LanguageProvider';
+import { useSupportModal } from '@/components/SupportModal';
 import TotemPattern from '@/components/ui/TotemPattern';
+import { coverContent } from './Cover.content';
+import styles from './Cover.module.css';
 
 export default function Cover() {
+  const { locale } = useLocale();
+  const t = ui[locale];
+  const c = coverContent[locale];
+  const { openModal } = useSupportModal();
+
   return (
-    <section id="cover" className="cover">
+    <section id="cover" className={styles.cover}>
       <TotemPattern tone="vanilla" opacity={0.05} size={120} />
-      <span className="cover-spot" aria-hidden="true" />
+      <span className={styles.spot} aria-hidden="true" />
 
-      <div className="cover-logos">
-        <span className="cover-totem" aria-hidden="true" />
-        <div className="cover-badge">
-          <b>{meta.federationsSupported}</b>
-          <span>Fédérations africaines soutenues</span>
-        </div>
-      </div>
-
-      <div className="cover-inner">
-        <div className="cover-copy reveal">
-          <div className="cover-kicker">
-            Candidature à la présidence — Confédération Africaine de Kickboxing · WAKO Africa
-          </div>
-          <h1 className="cover-name">Yakhya Diop</h1>
-          <p className="cover-quote">
-            <span className="qm" aria-hidden="true">&rdquo;</span>
-            {meta.slogan}
-          </p>
-          <div className="cover-mandate">{meta.mandate}</div>
-          <div className="cover-actions">
-            <a className="btn-primary btn-lg" href={meta.mailto}>
-              Soutenir la candidature <span className="arrow">→</span>
-            </a>
-            <a className="btn-secondary btn-lg" href="#programme-piliers" style={{ color: 'var(--vanilla)' }}>
-              Découvrir le programme
-            </a>
-          </div>
-        </div>
-
-        <div className="cover-visual reveal d2">
+      <div className={styles.stage}>
+        {/* Portrait — centred, bleeds to bottom edge */}
+        <div className={`${styles.visual} reveal d2`}>
           <Image
             src="/images/cover-portrait.png"
-            alt="Yakhya Diop, candidat à la présidence de WAKO Africa"
+            alt={c.portraitAlt}
             width={1200}
             height={1600}
             priority
-            sizes="(max-width: 960px) 60vw, 38vw"
+            sizes="(max-width: 960px) 72vw, 40vw"
           />
         </div>
+
+        {/* Title — top-left, dominant, stacked */}
+        <h1 className={`${styles.name} reveal`}>
+          <span>Yakhya</span>
+          <span>Diop</span>
+        </h1>
+
+        {/* Top-right cluster: stat + totem wordmark */}
+        <div className={`${styles.topRight} reveal d1`}>
+          <div className={styles.stat}>
+            <b>{meta.federationsSupported}</b>
+            <span>{c.statLabel}</span>
+          </div>
+          <div className={styles.wordmark}>
+            <span className={styles.totem} aria-hidden="true" />
+            <small>Yakhya Diop</small>
+          </div>
+        </div>
+
+        {/* Slogan — right of portrait, mid-height */}
+        <p className={`${styles.quote} reveal d3`}>
+          <span className="qm" aria-hidden="true">
+            &rdquo;
+          </span>
+          {t.slogan}
+        </p>
+
+        {/* Bottom-left: kicker + mandate */}
+        <div className={`${styles.bottomLeft} reveal d2`}>
+          <div className={styles.kicker}>{t.office}</div>
+          <div className={styles.mandate}>{meta.mandate}</div>
+        </div>
+
+        {/* CTAs — lower-left, above the kicker block */}
+        <div className={`${styles.actions} reveal d3`}>
+          <button type="button" className="btn-primary btn-lg" onClick={openModal}>
+            {t.supportCandidacy} <span className="arrow">→</span>
+          </button>
+          <a
+            className="btn-secondary btn-lg"
+            href={meta.programmePdf[locale]}
+            download
+            style={{ color: 'var(--vanilla)' }}
+          >
+            {t.downloadProgramme}
+          </a>
+        </div>
+
+        {/* WAKO logo — bottom-right on white card */}
+        <span className={`${styles.wako} reveal d1`} aria-hidden="true">
+          <Image
+            src="/brand/wako-logo.png"
+            alt="WAKO Kickboxing"
+            width={190}
+            height={108}
+            priority
+          />
+        </span>
       </div>
-
-      <span className="cover-wako" aria-hidden="true">
-        <Image src="/brand/wako-logo.png" alt="WAKO Kickboxing" width={190} height={108} priority />
-      </span>
-
-      <a className="cover-scroll" href="#introduction">Défiler ↓</a>
     </section>
   );
 }

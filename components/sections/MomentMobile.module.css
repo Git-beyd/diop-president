@@ -1,0 +1,298 @@
+/* ── §07 Le moment africain — mobile money ──────────────────────
+   Desktop reproduces the deck slide: big BEBAS title top-left with a
+   thin sub-line, a right-aligned "CE QUE DISENT…" label top-right, a
+   horizontal bar chart on the LEFT and three big cinnamon figures +
+   a carbon "Implication directe" box on the RIGHT.                 */
+
+.section {
+  background: var(--white);
+  justify-content: center;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sec-gap);
+}
+
+/* page number, bottom-right like the slide */
+.pageNum {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3.2rem);
+  bottom: clamp(1.4rem, 4vh, 2.4rem);
+  font-family: var(--display);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  z-index: 2;
+}
+
+/* ── Top band ──────────────────────────────────────────────────── */
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.headLeft {
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.lede {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0.8rem 0 0;
+  max-width: 56ch;
+}
+
+/* right-aligned bare label at the top of the data column */
+.gsmaLabel {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.05rem, 1.7vw, 1.55rem);
+  line-height: 1.05;
+  color: var(--ink);
+  text-align: right;
+  margin: 0.35rem 0 0;
+  max-width: 22ch;
+  justify-self: end;
+}
+
+/* ── Body: two columns, fills the remaining frame height ───────── */
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  column-gap: clamp(2.4rem, 5.5vw, 5rem);
+  align-items: stretch;
+}
+
+/* ── Left: chart column ────────────────────────────────────────── */
+.chartCol {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* make the figure stretch to fill the left column height */
+.chartCol :global(.figure) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chartCol :global(.figure-title) {
+  font-size: clamp(0.98rem, 1.45vw, 1.18rem);
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+  margin-bottom: clamp(1.4rem, 3vh, 2.2rem);
+}
+
+/* taller, slide-like bars that grow to fill the column */
+.chartCol :global(.barh) {
+  flex: 1;
+  justify-content: space-between;
+  gap: clamp(1.6rem, 5vh, 3.2rem);
+}
+.chartCol :global(.barh-row) {
+  grid-template-columns: minmax(104px, 0.4fr) 1fr;
+  gap: clamp(0.7rem, 1.8vw, 1.2rem);
+}
+.chartCol :global(.barh-cat) {
+  font-size: clamp(0.8rem, 0.95vw, 0.9rem);
+  line-height: 1.25;
+}
+.chartCol :global(.barh-track) {
+  display: block;
+  height: clamp(46px, 8vh, 74px);
+  background: #f3eee4;
+  border-radius: 3px;
+}
+/* the fill is a bare <span> (inline by default → collapses to 0 width);
+   force it to a block so the cinnamon bar actually renders at --w width */
+.chartCol :global(.barh-fill) {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  background: var(--cinnamon);
+  border-radius: 3px;
+}
+/* small dark value label at the right of the track, like the slide */
+.chartCol :global(.barh-val) {
+  left: auto;
+  right: 0.6rem;
+  color: var(--ink-soft);
+  text-shadow: none;
+  font-weight: 600;
+  font-size: clamp(0.72rem, 0.95vw, 0.84rem);
+}
+
+.source {
+  font-size: 0.72rem;
+  color: var(--muted, #7a7367);
+  line-height: 1.4;
+  margin: clamp(1.4rem, 3.4vh, 2.2rem) 0 0;
+}
+
+/* ── Right: figures + implication ──────────────────────────────── */
+.dataCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.figList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: clamp(1.4rem, 3.6vh, 2.6rem);
+}
+
+.figRow {
+  display: grid;
+  /* fixed figure column so all three captions share one clean left edge;
+     wide enough for the longest nowrap figure ("1 105 Mds $") */
+  grid-template-columns: clamp(9.5rem, 16vw, 13rem) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: clamp(1.1rem, 2.4vw, 2rem);
+}
+
+.fig {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--cinnamon);
+  white-space: nowrap;
+}
+
+.figText {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: clamp(0.84rem, 1.05vw, 0.96rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.figText::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
+  border-radius: 1px;
+}
+
+/* carbon implication box, anchored bottom-right under the figures */
+.implication {
+  margin-top: clamp(1.8rem, 4vh, 3rem);
+  background: var(--carbon);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: clamp(1.4rem, 2.6vw, 2rem) clamp(1.5rem, 2.8vw, 2.1rem);
+}
+
+.implicationTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  margin-bottom: 0.65rem;
+}
+
+.implicationBody {
+  font-size: clamp(0.84rem, 1vw, 0.95rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+}
+
+/* ── Mobile: single column ─────────────────────────────────────── */
+@media (max-width: 960px) {
+  .head {
+    grid-template-columns: 1fr;
+    row-gap: 1.4rem;
+  }
+  .gsmaLabel {
+    text-align: left;
+    justify-self: start;
+    max-width: none;
+  }
+  /* stop the desktop frame-fill stretching; flow naturally one column */
+  .body {
+    flex: none;
+    grid-template-columns: 1fr;
+    row-gap: clamp(2rem, 6vh, 3rem);
+    align-items: start;
+  }
+  .chartCol :global(.figure),
+  .chartCol :global(.barh) {
+    flex: none;
+  }
+  .chartCol :global(.barh) {
+    gap: clamp(1.3rem, 4vh, 2rem);
+  }
+  .dataCol {
+    gap: clamp(1.4rem, 4vh, 2.2rem);
+  }
+  .figList {
+    flex: none;
+    justify-content: flex-start;
+    gap: clamp(1.2rem, 3.4vh, 1.9rem);
+  }
+  .implication {
+    margin-top: 0;
+  }
+  .source {
+    margin-top: 1.2rem;
+  }
+  .pageNum {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .chartCol :global(.barh-row) {
+    grid-template-columns: minmax(88px, 0.42fr) 1fr;
+  }
+  .chartCol :global(.barh-track) {
+    height: clamp(40px, 7vh, 54px);
+  }
+}
+
+@media (max-width: 460px) {
+  .figRow {
+    grid-template-columns: 1fr;
+    row-gap: 0.4rem;
+  }
+  .figText {
+    padding-left: 0;
+  }
+  .figText::before {
+    display: none;
+  }
+}

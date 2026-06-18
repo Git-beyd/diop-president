@@ -1,6 +1,13 @@
+'use client';
+
 import Image from 'next/image';
 import { meta } from '@/content/meta';
+import { ui } from '@/content/ui';
+import { useLocale } from '@/components/LanguageProvider';
+import { useSupportModal } from '@/components/SupportModal';
 import TotemPattern from '@/components/ui/TotemPattern';
+import { closingContent } from './Closing.content';
+import styles from './Closing.module.css';
 
 const ICONS: Record<string, JSX.Element> = {
   instagram: (
@@ -28,55 +35,90 @@ const ICONS: Record<string, JSX.Element> = {
 };
 
 export default function Closing() {
+  const { locale } = useLocale();
+  const t = ui[locale];
+  const c = closingContent[locale];
+  const { openModal } = useSupportModal();
+
+  const electionDate = locale === 'fr' ? meta.electionDate : meta.electionDateEn;
+  const dateLine = c.dateLine
+    .replace('{date}', electionDate)
+    .replace('{place}', meta.electionPlace);
+
   return (
-    <section id="soutenir" className="section closing">
+    <section id="closing" className={`section section--alt ${styles.closing}`}>
       <TotemPattern tone="cinnamon" opacity={0.05} size={120} />
-      <div className="section-inner">
-        <div className="closing-inner">
-          <div className="reveal">
-            <h2 className="closing-name">Yakhya Diop</h2>
-            <p className="closing-support">{meta.closing}</p>
-            <a className="btn-primary btn-lg" href={meta.mailto} style={{ marginTop: '1.4rem' }}>
-              Soutenir la candidature <span className="arrow">→</span>
-            </a>
-          </div>
 
-          <div className="closing-visual reveal d2">
-            <Image
-              src="/images/portrait-01.jpg"
-              alt="Yakhya Diop en costume"
-              width={1275}
-              height={1700}
-              sizes="(max-width: 960px) 70vw, 30vw"
-              style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius)' }}
-            />
-          </div>
+      <div className={styles.stage}>
+        {/* ── Left: huge stacked name + support line ───────────── */}
+        <h2 className={styles.name}>
+          <span>Yakhya</span>
+          <span>Diop</span>
+        </h2>
+        <p className={styles.support}>{t.closing}</p>
 
-          <div className="reveal d3">
-            <p className="closing-lead">L’Afrique du kickboxing choisira son heure.</p>
-            <p className="closing-body">
-              Une candidature de service, des indicateurs publics, une reddition de comptes
-              trimestrielle. Développer les cinquante-quatre fédérations. Élever notre sport au rang
-              que l’Afrique mérite.
-            </p>
-            <p className="closing-date">Le {meta.electionDate}, à {meta.electionPlace}.</p>
-          </div>
+        {/* ── Center: portrait, navy suit, bleeds full-height ──── */}
+        <div className={styles.portrait}>
+          <Image
+            src="/images/portrait-01.jpg"
+            alt={c.portraitAlt}
+            width={1275}
+            height={1700}
+            sizes="(max-width: 960px) 80vw, 42vw"
+            priority={false}
+          />
         </div>
 
-        <div className="closing-foot">
-          <span className="display tabnum" style={{ fontSize: '2.2rem', color: 'var(--cinnamon)' }}>
-            {meta.federationsSupported}
+        {/* ── Top-right cluster: totem wordmark ────────────────── */}
+        <div className={styles.wordmark} aria-hidden="true">
+          <span className={styles.totem} />
+          <small>Yakhya Diop</small>
+        </div>
+
+        {/* ── Right: lead + body + election date ───────────────── */}
+        <div className={styles.copy}>
+          <p className={styles.lead}>{c.lead}</p>
+          <p className={styles.body}>{c.body}</p>
+          <p className={styles.date}>{dateLine}</p>
+        </div>
+
+        {/* ── Right lower: +25 stat ────────────────────────────── */}
+        <div className={styles.stat}>
+          <b className="tabnum">{meta.federationsSupported}</b>
+          <span>
+            {c.statLabel[0]}
+            <br />
+            {c.statLabel[1]}
           </span>
-          <span style={{ fontSize: '0.85rem', color: 'var(--ink-soft)' }}>fédérations africaines soutenues</span>
-          <a href={meta.siteUrl} style={{ marginLeft: 'auto' }}>{meta.site}</a>
-          <div className="social-row">
+        </div>
+
+        {/* ── Bottom-right: WAKO logo card ─────────────────────── */}
+        <div className={styles.wako}>
+          <Image src="/brand/wako-logo.png" alt="WAKO Kickboxing" width={336} height={130} />
+        </div>
+
+        {/* ── Footer: site URL + socials ───────────────────────── */}
+        <div className={styles.foot}>
+          <a className={styles.site} href={meta.siteUrl} target="_blank" rel="noopener noreferrer">
+            {meta.site}
+          </a>
+          <div className={styles.socials}>
             <a href={meta.social.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer">{ICONS.instagram}</a>
             <a href={meta.social.x} aria-label="X" target="_blank" rel="noopener noreferrer">{ICONS.x}</a>
             <a href={meta.social.tiktok} aria-label="TikTok" target="_blank" rel="noopener noreferrer">{ICONS.tiktok}</a>
             <a href={meta.social.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer">{ICONS.facebook}</a>
+            <span className={styles.handle}>{meta.social.handle}</span>
           </div>
-          <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{meta.social.handle}</span>
         </div>
+
+        {/* ── Mobile-only CTA (out of flow on desktop) ─────────── */}
+        <button
+          type="button"
+          className={`btn-primary btn-lg ${styles.cta}`}
+          onClick={openModal}
+        >
+          {t.supportCandidacy} <span className="arrow">→</span>
+        </button>
       </div>
     </section>
   );

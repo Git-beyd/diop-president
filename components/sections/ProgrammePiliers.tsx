@@ -1,29 +1,44 @@
-import Section from '@/components/layout/Section';
-import PillarRow from '@/components/ui/PillarRow';
-import QuoteBox from '@/components/ui/QuoteBox';
+'use client';
 
-const PILLARS = [
-  {
-    roman: 'I', title: 'Souveraineté institutionnelle',
-    text: 'Compte bancaire, auditeur indépendant, comptes publiés, comités statutaires actifs. Une confédération qui inspire confiance aux États et aux sponsors.',
-  },
-  {
-    roman: 'II', title: 'Développement des 54',
-    text: 'Chaque fédération équipée, formée et digitalisée selon son palier : Fondations, Croissance, Excellence. Aucun pays laissé au bord du tatami.',
-  },
-  {
-    roman: 'III', title: 'Performance continentale',
-    text: 'Team WAKO Africa, quotas doublés auprès de WAKO International, podiums mondiaux en hausse de 50 %, jeunesse et femmes au centre.',
-  },
-];
+import { useLocale } from '@/components/LanguageProvider';
+import { programmePiliersContent } from './ProgrammePiliers.content';
+import styles from './ProgrammePiliers.module.css';
 
 export default function ProgrammePiliers() {
+  const { locale } = useLocale();
+  const t = programmePiliersContent[locale];
+
   return (
-    <Section id="programme-piliers" num="12" title="Programme 2026-2030" lede="Vision 2030 : trois piliers, une promesse.">
-      <div style={{ marginBottom: 'clamp(2rem, 4vh, 3rem)', maxWidth: '40rem' }}>
-        <QuoteBox className="reveal" quote="Une présidence qui sert. Rien d’autre." />
+    <section id="programme-piliers" className={`section ${styles.section}`}>
+      <div className={styles.inner}>
+        {/* Top band: title block (left) + olive quote panel (top-right, bleeds) */}
+        <div className={styles.top}>
+          <header className={`${styles.head} reveal`}>
+            <h2 className={styles.title}>{t.title}</h2>
+            <p className={styles.lede}>{t.lede}</p>
+          </header>
+
+          <figure className={`${styles.quote} reveal`}>
+            <span className={styles.qmark} aria-hidden="true">&rdquo;</span>
+            <blockquote>{t.quote}</blockquote>
+          </figure>
+        </div>
+
+        {/* Bottom half: three pillars across */}
+        <div className={`${styles.pillars} reveal`}>
+          {t.pillars.map((p, i) => (
+            <div className={styles.pillar} key={p.roman}>
+              <div className={styles.mark} aria-hidden="true">
+                {Array.from({ length: i + 1 }).map((_, j) => (
+                  <span key={j} />
+                ))}
+              </div>
+              <h3 className={styles.pillarTitle}>{p.title}</h3>
+              <p className={styles.pillarText}>{p.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
-      <PillarRow pillars={PILLARS} />
-    </Section>
+    </section>
   );
 }

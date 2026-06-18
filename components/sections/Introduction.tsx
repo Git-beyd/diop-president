@@ -1,51 +1,56 @@
-import Section from '@/components/layout/Section';
+'use client';
+
 import TotemPattern from '@/components/ui/TotemPattern';
-import StatGrid from '@/components/ui/StatGrid';
-import AccentPanel from '@/components/ui/AccentPanel';
+import { useLocale } from '@/components/LanguageProvider';
+import { introContent } from './Introduction.content';
+import styles from './Introduction.module.css';
 
 export default function Introduction() {
+  const { locale } = useLocale();
+  const t = introContent[locale];
+
   return (
-    <Section id="introduction" variant="walnut" num="03" title="Introduction">
-      <TotemPattern tone="vanilla" opacity={0.06} size={120} />
-      <div className="grid-2">
-        <div className="reveal">
-          <div className="prose" style={{ marginBottom: '1.6rem' }}>
-            <p>
-              Le kickboxing est pleinement reconnu par le CIO depuis 2021. Sa base africaine croît
-              plus vite que partout ailleurs.
-            </p>
-            <p>
-              Mais la confédération continentale reste sous-institutionnalisée : beaucoup de pays
-              africains n&rsquo;ont pas encore de fédération affiliée, les instances manquent
-              d&rsquo;outils financiers, et le continent demeure le plus grand gisement de croissance
-              du kickboxing mondial.
-            </p>
+    <section id="introduction" className={`section section--walnut ${styles.intro}`}>
+      {/* Faint totem texture confined to the right zone */}
+      <div className={styles.totemZone} aria-hidden="true">
+        <TotemPattern tone="vanilla" opacity={0.1} size={104} />
+      </div>
+
+      <span className={styles.pageNum} aria-hidden="true">
+        03
+      </span>
+
+      <div className={styles.grid}>
+        {/* LEFT COLUMN — title, body, recommandations */}
+        <div className={`${styles.left} reveal`}>
+          <h2 className={styles.title}>{t.title}</h2>
+
+          <div className={styles.body}>
+            {t.body.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
-          <AccentPanel tone="vanilla" title="Recommandations">
-            <p>
-              Confier le mandat 2026-2030 à une direction qui combine légitimité sportive, expertise
-              des systèmes financiers digitaux et méthode de gouvernance auditable : développer les 54
-              fédérations, digitaliser les licences, rééquilibrer la relation avec WAKO International.
-            </p>
-          </AccentPanel>
+
+          <div className={styles.recoBox}>
+            <div className={styles.recoTitle}>{t.recoTitle}</div>
+            <p>{t.recoText}</p>
+          </div>
         </div>
 
-        <div className="reveal d2">
-          <p
-            className="display"
-            style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2.2rem)', lineHeight: 1.04, marginBottom: '2rem', color: 'var(--vanilla)' }}
-          >
-            L&rsquo;Afrique est le prochain relais de croissance du kickboxing mondial.
-          </p>
-          <StatGrid
-            columns={1}
-            stats={[
-              { value: '135', num: 135, label: 'Fédérations WAKO dans le monde' },
-              { value: '2,5 Mds', label: 'd’Africains à l’horizon 2050' },
-            ]}
-          />
+        {/* RIGHT COLUMN — pull-line over the totem + far-right stacked stats */}
+        <div className={`${styles.right} reveal d2`}>
+          <p className={styles.pullLine}>{t.pullLine}</p>
+
+          <div className={styles.stats}>
+            {t.stats.map((s) => (
+              <div className={styles.stat} key={s.label}>
+                <div className={styles.statNum}>{s.num}</div>
+                <div className={styles.statLabel}>{s.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -26,7 +26,6 @@ export type LineSeries = {
 
 export type TimelineItem = { year: string; text: string };
 export type Milestone = { key: string; text: string };
-export type SwotCell = { title: string; items: string[] };
 export type Pillar = { roman: string; title: string; text: string };
 export type CaseStudy = { title: string; sub?: string; body: string; result: string };
 export type DoctrinePart = { title: string; lead: string; items: string[] };

@@ -1,0 +1,147 @@
+/* Programme 2026-2030 — slide hi-13 faithful layout.
+   White slide: dominant Bebas title top-left + thin sub-line, a 3-column
+   grid of 10 numbered chantiers (filled column-major: 01-04 / 05-08 / 09-10),
+   and a Carbon "Méthode de redevabilité" box in the bottom-right cell. */
+
+.wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Head: flush top-left, tight rhythm like the slide ── */
+.head {
+  margin-bottom: clamp(1.6rem, 4.2vh, 2.8rem);
+}
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.7rem, 7.2vw, 5.4rem);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+.lede {
+  font-family: var(--body);
+  font-size: clamp(0.98rem, 1.4vw, 1.18rem);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  margin: 0.7rem 0 0;
+}
+
+/* ── 3-col x 4-row grid; items placed explicitly for column-major order ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, auto);
+  column-gap: clamp(1.6rem, 4vw, 3.4rem);
+  row-gap: clamp(1.3rem, 3.2vh, 2.3rem);
+  align-items: start;
+}
+
+/* one chantier: big cinnamon numeral + stacked title/desc */
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.85rem;
+  align-items: start;
+}
+.num {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 3.6vw, 3rem);
+  line-height: 0.78;
+  color: var(--cinnamon);
+  font-variant-numeric: tabular-nums;
+}
+.itemTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  letter-spacing: 0.02em;
+  line-height: 1.04;
+  color: var(--ink);
+  margin: 0.08rem 0 0;
+}
+.itemDesc {
+  font-family: var(--body);
+  font-size: clamp(0.84rem, 0.95vw, 0.92rem);
+  line-height: 1.38;
+  color: var(--ink-soft);
+  margin: 0.3rem 0 0;
+}
+
+/* explicit placement → column-major reading (matches the slide) */
+.c1 { grid-column: 1; }
+.c2 { grid-column: 2; }
+.c3 { grid-column: 3; }
+.r1 { grid-row: 1; }
+.r2 { grid-row: 2; }
+.r3 { grid-row: 3; }
+.r4 { grid-row: 4; }
+
+/* Carbon redevabilité box — bottom-right cell (col 3, rows 3-4) */
+.panelCell {
+  grid-column: 3;
+  grid-row: 3 / span 2;
+  align-self: stretch;
+}
+.panel {
+  background: var(--carbon);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: clamp(1.3rem, 2vw, 1.7rem);
+  height: 100%;
+}
+.panelTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  margin: 0 0 0.7rem;
+}
+.panel p {
+  font-family: var(--body);
+  font-size: clamp(0.84rem, 0.95vw, 0.92rem);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* slide page number, bottom-right corner */
+.pageNum {
+  position: absolute;
+  right: 0;
+  bottom: -1.4rem;
+  font-family: var(--body);
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Reflow to a single readable column under 960px ── */
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    row-gap: 1.4rem;
+  }
+  /* drop explicit placement so items stack in DOM order 01→10, panel last */
+  .c1, .c2, .c3 { grid-column: 1; }
+  .r1, .r2, .r3, .r4 { grid-row: auto; }
+  .panelCell {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0.4rem;
+  }
+  .pageNum { display: none; }
+}
+
+@media (max-width: 520px) {
+  .item {
+    column-gap: 0.7rem;
+  }
+}

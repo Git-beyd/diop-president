@@ -1,0 +1,134 @@
+/* Tendances — slide-faithful layout
+   White background. Big BEBAS title top-left + thin sub-line.
+   Two line charts side-by-side filling left/center.
+   Cinnamon "Hypothèses de projection" panel bleeding to the full RIGHT edge. */
+
+.section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: stretch;
+  background: var(--white);
+  overflow: hidden;
+  padding: 0;
+}
+
+/* full-bleed grid: left content column + right cinnamon rail */
+.grid {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 300px);
+  align-items: stretch;
+}
+
+/* ── left / center content column ───────────────────────────── */
+.main {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(2.4rem, 6vh, 4.2rem) clamp(1.5rem, 4vw, 4rem)
+    clamp(2rem, 5vh, 3.4rem) clamp(1.5rem, 5vw, 4.5rem);
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 6.6vw, 5.4rem);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sub {
+  font-family: var(--body);
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0.85rem 0 0;
+  max-width: 56ch;
+}
+
+/* charts row — two columns filling the content area */
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.6rem, 4vw, 3.2rem);
+  align-items: start;
+  margin-top: clamp(1.8rem, 4.5vh, 3rem);
+}
+
+/* keep chart titles compact like the slide */
+.charts :global(.figure-title) {
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.8rem;
+  font-family: var(--body);
+  font-weight: 600;
+  text-transform: none;
+  color: var(--ink);
+}
+
+/* ── right cinnamon rail (bleeds to top/right/bottom edge) ───── */
+.rail {
+  background: var(--cinnamon);
+  color: var(--white);
+  padding: clamp(2.2rem, 5.5vh, 3.6rem) clamp(1.4rem, 2vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+}
+
+.railTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.05;
+  margin: 0 0 1.1rem;
+}
+
+.railBody {
+  font-family: var(--body);
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* page number, bottom-right of content column */
+.pageNum {
+  position: absolute;
+  right: clamp(0.9rem, 1.6vw, 1.4rem);
+  bottom: clamp(0.7rem, 1.4vh, 1.1rem);
+  font-family: var(--body);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  z-index: 3;
+}
+
+/* ── mobile: single readable column ─────────────────────────── */
+@media (max-width: 960px) {
+  .section {
+    min-height: 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .main {
+    padding: clamp(3rem, 9vh, 4rem) clamp(1.25rem, 6vw, 2rem) 2rem;
+  }
+  .charts {
+    grid-template-columns: 1fr;
+    gap: clamp(1.8rem, 6vw, 2.6rem);
+  }
+  .rail {
+    padding: clamp(1.8rem, 7vw, 2.6rem) clamp(1.25rem, 6vw, 2rem);
+  }
+  .pageNum {
+    display: none;
+  }
+}

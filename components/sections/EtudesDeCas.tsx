@@ -1,47 +1,46 @@
-import Section from '@/components/layout/Section';
-import { CardRow, Card } from '@/components/ui/CardRow';
-import AccentPanel from '@/components/ui/AccentPanel';
+'use client';
 
-const CASES = [
-  {
-    title: 'Judo', sub: 'Fédération Internationale (IJF)',
-    body: 'Programmes de développement massifs sur le continent : tatamis et équipements offerts, formation d’entraîneurs, prise en charge des déplacements vers les grands rendez-vous.',
-    result: 'Des fédérations africaines structurées, des médailles olympiques africaines et un circuit mondial qui fait étape en Afrique.',
-  },
-  {
-    title: 'Taekwondo', sub: 'World Taekwondo',
-    body: 'Académies de formation, soutien aux fédérations émergentes, quotas olympiques accessibles. Un investissement patient dans la base africaine.',
-    result: 'L’or olympique de Cheick Cissé (Côte d’Ivoire, Rio 2016), premier titre olympique ivoirien, et des podiums africains réguliers.',
-  },
-  {
-    title: 'Basketball', sub: 'NBA Africa / BAL',
-    body: 'La NBA a créé la Basketball Africa League : ligue professionnelle continentale, diffusion mondiale, sponsors premium, gouvernance dédiée.',
-    result: 'La preuve que les propriétés sportives africaines attirent les capitaux mondiaux quand elles sont gouvernées sérieusement.',
-  },
-];
+import { useLocale } from '@/components/LanguageProvider';
+import { etudesDeCasContent } from './EtudesDeCas.content';
+import styles from './EtudesDeCas.module.css';
 
 export default function EtudesDeCas() {
+  const { locale } = useLocale();
+  const t = etudesDeCasContent[locale];
+
   return (
-    <Section
-      id="etudes-cas"
-      num="09"
-      title="Études de cas"
-      lede="Trois modèles prouvent que la méthode fonctionne."
-    >
-      <div style={{ marginLeft: 'auto', maxWidth: '34rem', marginBottom: 'clamp(1.6rem, 3vh, 2.4rem)' }}>
-        <AccentPanel tone="cinnamon" title="La règle d’or commune" className="reveal">
-          <p>Les fédérations qui prospèrent investissent dans leurs membres avant de leur demander des ressources.</p>
-        </AccentPanel>
+    <section id="etudes-cas" className={`section ${styles.section}`}>
+      <div className={`section-inner ${styles.inner}`}>
+        {/* Header band: big BEBAS title top-left, cinnamon panel bleeds top-right */}
+        <div className={`${styles.head} reveal`}>
+          <div className={styles.titleWrap}>
+            <h2 className={styles.title}>{t.title}</h2>
+            <p className={styles.sub}>{t.sub}</p>
+          </div>
+          <aside className={styles.rule}>
+            <div className={styles.ruleTitle}>{t.ruleTitle}</div>
+            <p className={styles.ruleBody}>{t.ruleBody}</p>
+          </aside>
+        </div>
+
+        <hr className={styles.divider} aria-hidden="true" />
+
+        {/* Lower 2/3: three equal columns */}
+        <div className={`${styles.cases} reveal`}>
+          {t.cases.map((c) => (
+            <article key={c.title} className={styles.case}>
+              <h3 className={styles.caseTitle}>
+                {c.title} • {c.sub}
+              </h3>
+              <p className={styles.caseBody}>{c.body}</p>
+              <div className={styles.resultLabel}>{t.resultLabel}</div>
+              <p className={styles.resultBody}>{c.result}</p>
+            </article>
+          ))}
+        </div>
       </div>
-      <CardRow>
-        {CASES.map((c) => (
-          <Card key={c.title} title={c.title} sub={c.sub}>
-            <p>{c.body}</p>
-            <div className="result-label">Résultat</div>
-            <p>{c.result}</p>
-          </Card>
-        ))}
-      </CardRow>
-    </Section>
+
+      <span className={styles.pageNum} aria-hidden="true">09</span>
+    </section>
   );
 }

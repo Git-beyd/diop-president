@@ -1,27 +1,54 @@
-import Section from '@/components/layout/Section';
-import BarChart from '@/components/ui/BarChart';
-import Timeline from '@/components/ui/Timeline';
-import { fed135, fed135Max, wakoTimeline } from '@/content/charts';
+"use client";
+
+import BarChart from "@/components/ui/BarChart";
+import Timeline from "@/components/ui/Timeline";
+import { useLocale } from "@/components/LanguageProvider";
+import { fed135, fed135Max, wakoTimeline } from "@/content/charts";
+import { contexteMondialContent } from "./ContexteMondial.content";
+import styles from "./ContexteMondial.module.css";
 
 export default function ContexteMondial() {
+  const { locale } = useLocale();
+  const t = contexteMondialContent[locale];
+
   return (
-    <Section
+    <section
       id="contexte"
-      num="05"
-      title="Contexte mondial"
-      lede="WAKO — World Association of Kickboxing Organizations (Association Mondiale des Organisations de Kickboxing) — fédère 135 fédérations nationales en 2025. L’Afrique pèse déjà autant que les Amériques."
+      className={`section section--tall ${styles.section}`}
     >
-      <div className="grid-2" style={{ alignItems: 'start' }}>
-        <BarChart
-          data={fed135}
-          max={fed135Max}
-          orientation="v"
-          greyBase
-          title="Répartition des 135 fédérations nationales de WAKO (2025)"
-          source="Sources : wako.sport · CIO, 138e Session (Tokyo, 2021) · IWGA · OCA"
-        />
-        <Timeline items={wakoTimeline} />
+      <div className={`section-inner ${styles.inner}`}>
+        {/* LEFT: title + sub-line, then chart + caption below */}
+        <div className={styles.left}>
+          <header className={`reveal ${styles.head}`}>
+            <h2 className={styles.title}>{t.title}</h2>
+            <p className={styles.sub}>
+              {t.subLine1}
+              {t.subLine2 && (
+                <>
+                  <br />
+                  {t.subLine2}
+                </>
+              )}
+            </p>
+          </header>
+
+          <div className={styles.chartWrap}>
+            <BarChart
+              data={fed135[locale]}
+              max={fed135Max}
+              orientation="v"
+              greyBase
+              title={t.chartTitle}
+              source={t.chartSource}
+            />
+          </div>
+        </div>
+
+        {/* RIGHT: vertical date list 1977 / 2017 / 2018 / 2021 */}
+        <div className={`reveal d1 ${styles.right}`}>
+          <Timeline items={wakoTimeline[locale]} />
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

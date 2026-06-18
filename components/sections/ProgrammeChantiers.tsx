@@ -1,38 +1,51 @@
-import Section from '@/components/layout/Section';
-import NumberedList from '@/components/ui/NumberedList';
-import AccentPanel from '@/components/ui/AccentPanel';
+'use client';
 
-const CHANTIERS = [
-  { n: '01', title: 'Souveraineté financière', desc: 'Compte actif à J+90 · audit public dès 2026.' },
-  { n: '02', title: 'Déverrouillage de l’Article 32', desc: '100 % des fédérations facturées à J+60.' },
-  { n: '03', title: 'Bouclier digital des fédérations', desc: '30 fédérations équipées à 18 mois.' },
-  { n: '04', title: 'Équité avec WAKO International', desc: 'Quota d’athlètes doublé d’ici 2027.' },
-  { n: '05', title: 'Structuration des quatre zones', desc: '4 présidents de zone élus à 12 mois.' },
-  { n: '06', title: 'Team WAKO Africa', desc: 'Premier camp continental en fin 2026.' },
-  { n: '07', title: 'Gouvernance transparente', desc: 'Décisions publiées sous 15 jours.' },
-  { n: '08', title: 'Diplomatie continentale', desc: 'Accord-cadre UA ou ACNOA d’ici 2027.' },
-  { n: '09', title: 'Plateforme digitale panafricaine', desc: '80 % des fédérations connectées à 24 mois.' },
-  { n: '10', title: 'Jeunesse et femmes', desc: '40 % de pratiquantes en 2029.' },
-];
+import { useLocale } from '@/components/LanguageProvider';
+import { programmeChantiersContent } from './ProgrammeChantiers.content';
+import styles from './ProgrammeChantiers.module.css';
+
+// Column-major placement so the grid reads 01–04 / 05–08 / 09–10 like the slide.
+const COL = ['c1', 'c1', 'c1', 'c1', 'c2', 'c2', 'c2', 'c2', 'c3', 'c3'];
+const ROW = ['r1', 'r2', 'r3', 'r4', 'r1', 'r2', 'r3', 'r4', 'r1', 'r2'];
 
 export default function ProgrammeChantiers() {
+  const { locale } = useLocale();
+  const t = programmeChantiersContent[locale];
+
   return (
-    <Section
-      id="programme-chantiers"
-      variant="alt"
-      num="13"
-      title="Programme 2026-2030"
-      lede="Dix chantiers, dix indicateurs publics."
-    >
-      <NumberedList items={CHANTIERS} columns={3} />
-      <div style={{ marginTop: 'clamp(1.8rem, 4vh, 2.6rem)' }}>
-        <AccentPanel tone="carbon" title="Méthode de redevabilité" className="reveal">
-          <p>
-            Publication trimestrielle de l’avancement des dix chantiers. Chaque indicateur est tenu,
-            ou son retard est expliqué publiquement.
-          </p>
-        </AccentPanel>
+    <section id="programme-chantiers" className="section section--tall">
+      <div className="section-inner">
+        <div className={styles.wrap}>
+          <header className={`${styles.head} reveal`}>
+            <h2 className={styles.title}>{t.title}</h2>
+            <p className={styles.lede}>{t.lede}</p>
+          </header>
+
+          <div className={`${styles.grid} reveal`}>
+            {t.chantiers.map((it, i) => (
+              <div
+                className={`${styles.item} ${styles[COL[i]]} ${styles[ROW[i]]}`}
+                key={it.n}
+              >
+                <span className={styles.num}>{it.n}</span>
+                <div>
+                  <h3 className={styles.itemTitle}>{it.title}</h3>
+                  <p className={styles.itemDesc}>{it.desc}</p>
+                </div>
+              </div>
+            ))}
+
+            <div className={styles.panelCell}>
+              <div className={styles.panel}>
+                <h3 className={styles.panelTitle}>{t.panelTitle}</h3>
+                <p>{t.panelText}</p>
+              </div>
+            </div>
+          </div>
+
+          <span className={styles.pageNum} aria-hidden="true">13</span>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

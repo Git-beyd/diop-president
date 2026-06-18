@@ -1,0 +1,149 @@
+/* Recommandations — slide-faithful layout.
+   White slide. Big BEBAS title top-left + thin Manrope sub-line.
+   Five numbered blocks (cinnamon numerals): 3 across the top row,
+   2 on the bottom row. Number sits left of each block; title + desc to its right. */
+
+.reco {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.inner {
+  position: relative;
+  max-width: var(--maxw);
+  width: 100%;
+  margin: 0 auto;
+  /* fill the full-viewport section so content spans the frame */
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header: top-left, dominant ─────────────────────────────── */
+.head {
+  margin-bottom: var(--sec-gap);
+}
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--sec-title);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0;
+}
+.lede {
+  font-family: var(--body);
+  font-size: var(--sec-sub);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin: 0.8rem 0 0;
+  max-width: 56ch;
+}
+
+/* ── Grid: three across the top, two on the bottom ──────────── */
+/* grid grows to fill remaining height; rows stretch and items
+   space their content out so the five blocks span the full frame */
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: clamp(2.4rem, 6vh, 5rem);
+  align-items: stretch;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(1.1rem, 1.8vw, 1.9rem);
+  align-items: start;
+}
+
+.num {
+  font-family: var(--display);
+  font-weight: 400;
+  font-feature-settings: 'tnum' 1;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(3.4rem, 5.6vw, 5.4rem);
+  line-height: 0.82;
+  color: var(--cinnamon);
+  letter-spacing: 0.01em;
+}
+
+.body {
+  /* nudge text baseline to align with the big numeral's cap height */
+  padding-top: 0.18em;
+}
+
+.itemTitle {
+  font-family: var(--body);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(0.95rem, 1.25vw, 1.18rem);
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0 0 0.8rem;
+}
+
+.itemDesc {
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 32ch;
+}
+
+/* ── Page number bottom-right ───────────────────────────────── */
+.pageNum {
+  position: absolute;
+  right: 0;
+  bottom: clamp(-1.5rem, -3vh, -0.5rem);
+  font-family: var(--body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ── Two columns at tablet, single column on phones ─────────── */
+@media (max-width: 960px) {
+  .inner {
+    /* let content flow naturally; don't force-stretch a short grid */
+    flex: 0 1 auto;
+  }
+  .grid {
+    flex: 0 1 auto;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: auto;
+    align-items: start;
+    row-gap: clamp(2rem, 5vh, 3rem);
+  }
+  .itemDesc {
+    max-width: 40ch;
+  }
+  .pageNum {
+    position: static;
+    margin-top: 1.8rem;
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    row-gap: clamp(1.8rem, 4.5vh, 2.6rem);
+  }
+  .num {
+    font-size: clamp(3rem, 13vw, 4rem);
+  }
+  .itemDesc {
+    max-width: none;
+  }
+}

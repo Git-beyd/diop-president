@@ -8,10 +8,8 @@ import Introduction from "@/components/sections/Introduction";
 import Candidat from "@/components/sections/Candidat";
 import ContexteMondial from "@/components/sections/ContexteMondial";
 import MomentDemographie from "@/components/sections/MomentDemographie";
-import MomentMobile from "@/components/sections/MomentMobile";
 import Diagnostic from "@/components/sections/Diagnostic";
 import EtudesDeCas from "@/components/sections/EtudesDeCas";
-import Swot from "@/components/sections/Swot";
 import Tendances from "@/components/sections/Tendances";
 import ProgrammePiliers from "@/components/sections/ProgrammePiliers";
 import ProgrammeChantiers from "@/components/sections/ProgrammeChantiers";
@@ -34,10 +32,8 @@ export default function Home() {
         <Candidat />
         <ContexteMondial />
         <MomentDemographie />
-        <MomentMobile />
         <Diagnostic />
         <EtudesDeCas />
-        <Swot />
         <Tendances />
         <ProgrammePiliers />
         <ProgrammeChantiers />
